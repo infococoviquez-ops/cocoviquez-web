@@ -8275,37 +8275,36 @@ export default function App() {
           </div>
 
           {/* Powered by DGREAT.AI Logo */}
-          <div className="mt-8 pt-8 border-t border-gray-700/30 flex justify-center">
+          <div className="mt-8 pt-8 border-t border-gray-700/30 flex flex-col items-center gap-2">
+            <span className="text-[11px] uppercase tracking-[0.3em] text-gray-400">Powered by</span>
             <a
               href="https://www.dgreatai.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 text-white font-bold text-lg tracking-widest transition-all duration-300 hover:scale-110 hover:drop-shadow-lg hover:drop-shadow-[0_0_12px_rgba(34,197,94,0.6)]"
-              style={{
-                animation: 'none'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.animation = 'rotate 3s linear infinite, pulse 3s ease-in-out infinite';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.animation = 'none';
-              }}
+              className="group inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 text-white font-bold text-base sm:text-lg tracking-wider sm:tracking-widest outline-none [-webkit-tap-highlight-color:transparent]"
             >
               <style>{`
-                @keyframes rotate {
-                  0% { transform: rotate(0deg); }
-                  100% { transform: rotate(360deg); }
+                @keyframes dgreat-dot-beat {
+                  0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(34,197,94,0); }
+                  50% { transform: scale(1.5); text-shadow: 0 0 10px rgba(34,197,94,0.9); }
                 }
-                @keyframes pulse {
-                  0%, 100% { opacity: 1; }
-                  50% { opacity: 0.7; }
+                @media (hover: hover) {
+                  .group:hover .dgreat-dot { animation: dgreat-dot-beat 1.2s ease-in-out infinite; }
+                }
+                /* Touch screens have no hover: keep a soft beat always on */
+                @media (hover: none) {
+                  .dgreat-dot { animation: dgreat-dot-beat 2.4s ease-in-out infinite; }
+                }
+                .group:focus-visible .dgreat-dot { animation: dgreat-dot-beat 1.2s ease-in-out infinite; }
+                @media (prefers-reduced-motion: reduce) {
+                  .dgreat-dot { animation: none !important; }
                 }
               `}</style>
-              <span style={{ color: '#8B5CF6' }}>&lt;</span>
+              <span className="inline-block transition-transform duration-300 ease-out group-hover:-translate-x-2 group-active:-translate-x-2 group-focus-visible:-translate-x-2" style={{ color: '#8B5CF6' }}>&lt;</span>
               <span>DGREAT</span>
-              <span style={{ color: '#22C55E' }}>•</span>
+              <span className="dgreat-dot inline-block" style={{ color: '#22C55E' }}>•</span>
               <span>AI</span>
-              <span style={{ color: '#8B5CF6' }}>&gt;</span>
+              <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-2 group-active:translate-x-2 group-focus-visible:translate-x-2" style={{ color: '#8B5CF6' }}>&gt;</span>
             </a>
           </div>
 
