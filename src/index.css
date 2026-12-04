@@ -95,15 +95,48 @@
 
 /* Header Button Styles */
 .header-btn {
-  @apply px-6 py-2.5 rounded-full text-[13px] uppercase tracking-[2px] transition-all duration-300 border-2;
+  @apply px-6 py-2.5 rounded-full text-[12px] uppercase tracking-[2.5px] transition-all duration-300 border;
 }
 
 .header-btn-reserve {
-  @apply border-[#F27F57] bg-[#F27F57] text-white font-bold hover:brightness-110 active:scale-95 shadow-lg;
+  @apply border-[#F27F57] bg-[#F27F57] text-white font-semibold shadow-[0_6px_20px_rgba(242,127,87,0.35)] hover:bg-[#f48f6b] hover:-translate-y-px hover:shadow-[0_10px_28px_rgba(242,127,87,0.45)] active:scale-95;
 }
 
 .header-btn-order {
-  @apply border-[#F27F57] bg-transparent text-[#F27F57] font-medium hover:bg-[#F27F57]/10 active:scale-95;
+  @apply border-white/30 bg-white/[0.04] text-white font-medium backdrop-blur-sm hover:border-[#F27F57] hover:text-[#F27F57] active:scale-95;
+}
+
+/* Header nav links: thin coral underline grows from the center on hover */
+.nav-link {
+  @apply relative py-1 text-[12px] font-sans font-light uppercase tracking-[2.5px] text-white/85 whitespace-nowrap transition-colors duration-300 hover:text-white;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: #F27F57;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Header entrance: items drop in one after another on first load */
+@keyframes hdr-in {
+  from { opacity: 0; transform: translateY(-10px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.hdr-in {
+  animation: hdr-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hdr-in { animation: none; }
+  .nav-link::after { transition: none; }
 }
 
 /* Language Selector Styles */

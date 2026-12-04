@@ -1,7 +1,7 @@
 // BUILD_VERSION: 2026-08-15-v2 (Force Vercel rebuild without cache)
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { supabase } from './supabaseClient';
 import { handleServiceQuote } from './utils/serviceActions';
 import seoMeta from './seo-meta.json';
@@ -3956,6 +3956,70 @@ const TripAdvisorIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
+const GoogleIcon = ({ size = 22 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+    <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/>
+    <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+    <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+    <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"/>
+  </svg>
+);
+
+const REVIEW_COPY: Record<string, { prompt: string; google: string; trip: string }> = {
+  es: { prompt: '¿Nos visitaste? Tu opinión nos ayuda mucho 🌴', google: 'Reseñar en Google', trip: 'Reseñar en TripAdvisor' },
+  en: { prompt: 'Visited us? Your review means the world to us 🌴', google: 'Review us on Google', trip: 'Review us on TripAdvisor' },
+  fr: { prompt: 'Vous nous avez rendu visite ? Votre avis compte beaucoup 🌴', google: 'Avis sur Google', trip: 'Avis sur TripAdvisor' },
+  de: { prompt: 'Waren Sie bei uns? Ihre Bewertung hilft uns sehr 🌴', google: 'Auf Google bewerten', trip: 'Auf TripAdvisor bewerten' },
+};
+
+const ReviewCard = ({ href, icon, label, accent, delay }: { href: string; icon: React.ReactNode; label: string; accent: string; delay: number }) => (
+  <Reveal delay={delay} y={24} className="w-full sm:w-auto sm:flex-1 sm:max-w-[320px]">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ ['--accent' as string]: accent }}
+      className="group flex items-center gap-4 w-full bg-white/90 backdrop-blur-md border border-ocean/10 rounded-2xl px-5 py-4 shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.14)] hover:border-[var(--accent)]"
+    >
+      <span className="flex items-center justify-center w-12 h-12 rounded-full bg-[#F9F7F2] shrink-0 transition-transform duration-500 group-hover:scale-110" style={{ color: accent }}>
+        {icon}
+      </span>
+      <span className="flex flex-col text-left min-w-0">
+        <span className="text-[#E8A317] text-sm tracking-[0.15em] leading-none" aria-hidden="true">★★★★★</span>
+        <span className="mt-1.5 font-bold text-ocean text-[15px] leading-tight">{label}</span>
+      </span>
+      <ChevronRight size={20} className="ml-auto shrink-0 text-ocean/30 transition-all duration-500 group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
+    </a>
+  </Reveal>
+);
+
+const ReviewButtons = ({ lang }: { lang: string }) => {
+  const c = REVIEW_COPY[lang] || REVIEW_COPY.es;
+  return (
+    <div className="mt-16 flex flex-col items-center">
+      <Reveal>
+        <p className="text-ocean font-semibold text-base md:text-lg mb-6 text-center">{c.prompt}</p>
+      </Reveal>
+      <div className="flex flex-col sm:flex-row gap-4 w-full max-w-[680px] justify-center">
+        <ReviewCard
+          href="https://www.google.com/maps/place/Coco+Viquez/@10.5775706,-85.6739663,768m/data=!3m1!1e3!4m18!1m9!3m8!1s0x8f9e2a1a6340a9a9:0xdb69f46dde6010cf!2sCoco+Viquez!8m2!3d10.5775653!4d-85.6713914!9m1!1b1!16s%2Fg%2F11c5bh6xbj!3m7!1s0x8f9e2a1a6340a9a9:0xdb69f46dde6010cf!8m2!3d10.5775653!4d-85.6713914!9m1!1b1!16s%2Fg%2F11c5bh6xbj?hl=es-419&entry=ttu&g_ep=EgoyMDI2MDQwMS4wIKXMDSoASAFQAw%3D%3D"
+          icon={<GoogleIcon size={24} />}
+          label={c.google}
+          accent="#4285F4"
+          delay={0.15}
+        />
+        <ReviewCard
+          href="https://www.tripadvisor.com.mx/Restaurant_Review-g309246-d7778239-Reviews-Coco_Viquez-Playa_Hermosa_Province_of_Guanacaste.html"
+          icon={<TripAdvisorIcon size={26} />}
+          label={c.trip}
+          accent="#00AF87"
+          delay={0.3}
+        />
+      </div>
+    </div>
+  );
+};
+
 const PackingFeeNotice = ({ text }: { text: string }) => (
   <div className="px-4 md:px-6 pt-4">
     <style>{`
@@ -3975,6 +4039,252 @@ const PackingFeeNotice = ({ text }: { text: string }) => (
     </p>
   </div>
 );
+
+// --- Scroll reveal primitives -------------------------------------------------
+// Slow, editorial easing; every reveal runs once and is skipped entirely when the
+// visitor asks the OS to reduce motion.
+const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
+
+// Heading that slides up from behind a mask, like a line of print being uncovered.
+const RevealTitle = ({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) => {
+  const reduce = useReducedMotion();
+  return (
+    <h2 className={className}>
+      <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+        <motion.span
+          className="block"
+          initial={reduce ? false : { y: '110%' }}
+          whileInView={reduce ? undefined : { y: '0%' }}
+          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+          transition={{ duration: 1.1, ease: REVEAL_EASE, delay }}
+        >
+          {children}
+        </motion.span>
+      </span>
+    </h2>
+  );
+};
+
+// Fade + gentle rise. Pass increasing delays to build a cascade.
+const Reveal = ({ children, className = '', delay = 0, y = 28 }: { children: React.ReactNode; className?: string; delay?: number; y?: number }) => {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+      transition={{ duration: 0.9, ease: REVEAL_EASE, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+// Photo uncovered by a curtain (bottom to top) while easing out of a slight zoom,
+// then drifting slower than the page (parallax) as the visitor keeps scrolling.
+const RevealImage = ({ src, alt, className = '', imgClassName = '' }: { src: string; alt: string; className?: string; imgClassName?: string }) => {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+  return (
+    <motion.div
+      ref={ref}
+      className={`overflow-hidden ${className}`}
+      initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
+      whileInView={reduce ? undefined : { clipPath: 'inset(0% 0% 0% 0%)' }}
+      viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+      transition={{ duration: 1.4, ease: REVEAL_EASE }}
+    >
+      <motion.img
+        loading="lazy"
+        decoding="async"
+        src={src}
+        alt={alt}
+        className={`w-full object-cover ${imgClassName}`}
+        style={reduce ? undefined : { y: parallaxY }}
+        initial={reduce ? false : { scale: 1.3 }}
+        whileInView={reduce ? undefined : { scale: 1.14 }}
+        whileHover={reduce ? undefined : { scale: 1.2, transition: { duration: 0.8, ease: REVEAL_EASE } }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.8, ease: REVEAL_EASE }}
+      />
+    </motion.div>
+  );
+};
+
+// Hero slogan: words arrive one by one, each sharpening out of a soft blur.
+const HeroWords = ({ text, delay = 0.3 }: { text: string; delay?: number }) => {
+  const reduce = useReducedMotion();
+  if (reduce) return <>{text}</>;
+  return (
+    <>
+      {text.split(' ').map((word, i) => (
+        <motion.span
+          key={i}
+          className="inline-block whitespace-pre"
+          initial={{ opacity: 0, y: '0.35em', filter: 'blur(10px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 0.9, ease: REVEAL_EASE, delay: delay + i * 0.12 }}
+        >
+          {word}{' '}
+        </motion.span>
+      ))}
+    </>
+  );
+};
+
+// Thin line at the bottom of the hero with a light dot sliding down it: "keep scrolling".
+const ScrollCue = () => {
+  const reduce = useReducedMotion();
+  return (
+    <motion.a
+      href="#about"
+      aria-label="Scroll"
+      className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-3 text-sand/70 hover:text-sand transition-colors"
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 2.2, duration: 1 }}
+    >
+      <span className="text-[10px] uppercase tracking-[0.4em]">Scroll</span>
+      <span className="relative block w-px h-14 bg-sand/25 overflow-hidden">
+        {!reduce && (
+          <motion.span
+            className="absolute left-0 top-0 w-px h-5 bg-sand"
+            animate={{ y: ['-100%', '300%'] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        )}
+      </span>
+    </motion.a>
+  );
+};
+
+// Number that counts up to its value the first time it scrolls into view.
+const CountUp = ({ to, from = 0, duration = 1.8 }: { to: number; from?: number; duration?: number }) => {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const [value, setValue] = useState(reduce ? to : from);
+  useEffect(() => {
+    if (reduce || !ref.current) return;
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / (duration * 1000));
+        const eased = 1 - Math.pow(1 - p, 3);
+        setValue(Math.round(from + (to - from) * eased));
+        if (p < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
+    observer.observe(ref.current);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [reduce, from, to, duration]);
+  return <span ref={ref}>{value}</span>;
+};
+
+// Figures come from the site's own history text (23 years at La Pradera +
+// 13 years of Coco Víquez in Playa Hermosa), the 100% Costa Rican claim and
+// the Monday-to-Sunday opening hours. Do not add numbers without a source.
+const STATS_COPY: Record<SiteLang, { family: string; hermosa: string; tico: string; days: string }> = {
+  es: { family: 'Años de trayectoria familiar', hermosa: 'Años en Playa Hermosa', tico: 'Costarricense', days: 'Días a la semana' },
+  en: { family: 'Years of family tradition', hermosa: 'Years in Playa Hermosa', tico: 'Costa Rican', days: 'Days a week' },
+  fr: { family: 'Ans de tradition familiale', hermosa: 'Ans à Playa Hermosa', tico: 'Costaricien', days: 'Jours sur 7' },
+  de: { family: 'Jahre Familientradition', hermosa: 'Jahre in Playa Hermosa', tico: 'Costa-ricanisch', days: 'Tage die Woche' },
+};
+
+// Footer text. Hours, address and phone numbers mirror the reservation /
+// contact sections of this file - keep them in sync if they change.
+const FOOTER_COPY: Record<string, { tagline: string; hoursTitle: string; days: string; locTitle: string; loc1: string; directions: string; contactTitle: string; rights: string; terms: string; privacy: string }> = {
+  es: { tagline: 'Comida típica costarricense hecha en familia, en Playa Hermosa, Guanacaste.', hoursTitle: 'Horario', days: 'Lunes a Domingo', locTitle: 'Ubicación', loc1: 'Ruta 159, frente a Condovac', directions: 'Cómo llegar', contactTitle: 'Contacto', rights: 'Todos los derechos reservados.', terms: 'Términos y Condiciones', privacy: 'Política de Privacidad' },
+  en: { tagline: 'Traditional Costa Rican food made by a family, in Playa Hermosa, Guanacaste.', hoursTitle: 'Hours', days: 'Monday to Sunday', locTitle: 'Location', loc1: 'Route 159, across from Condovac', directions: 'Get directions', contactTitle: 'Contact', rights: 'All rights reserved.', terms: 'Terms & Conditions', privacy: 'Privacy Policy' },
+  fr: { tagline: 'Cuisine traditionnelle costaricienne faite en famille, à Playa Hermosa, Guanacaste.', hoursTitle: 'Horaires', days: 'Lundi à Dimanche', locTitle: 'Adresse', loc1: 'Route 159, face à Condovac', directions: 'Itinéraire', contactTitle: 'Contact', rights: 'Tous droits réservés.', terms: 'Conditions générales', privacy: 'Politique de confidentialité' },
+  de: { tagline: 'Traditionelle costa-ricanische Küche aus Familienhand, in Playa Hermosa, Guanacaste.', hoursTitle: 'Öffnungszeiten', days: 'Montag bis Sonntag', locTitle: 'Standort', loc1: 'Route 159, gegenüber Condovac', directions: 'Route planen', contactTitle: 'Kontakt', rights: 'Alle Rechte vorbehalten.', terms: 'AGB', privacy: 'Datenschutz' },
+};
+
+// Costa Rica flag as a thin accent line: blue, white, red (double), white, blue.
+// It draws itself from the center outwards when it scrolls into view.
+const FlagStripe = ({ className = '' }: { className?: string }) => {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      aria-hidden="true"
+      className={`w-full h-[6px] md:h-[8px] flex flex-col origin-center ${className}`}
+      initial={reduce ? false : { scaleX: 0 }}
+      whileInView={reduce ? undefined : { scaleX: 1 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 1.4, ease: REVEAL_EASE }}
+    >
+      <span className="flex-[1] bg-[#002B7F]" />
+      <span className="flex-[1] bg-white" />
+      <span className="flex-[2] bg-[#CE1126]" />
+      <span className="flex-[1] bg-white" />
+      <span className="flex-[1] bg-[#002B7F]" />
+    </motion.div>
+  );
+};
+
+const StatsBand = ({ lang }: { lang: SiteLang }) => {
+  const c = STATS_COPY[lang];
+  const stats = [
+    { label: c.family, node: <CountUp to={36} /> },
+    { label: c.hermosa, node: <CountUp to={13} /> },
+    { label: c.tico, node: <><CountUp to={100} />%</> },
+    { label: c.days, node: <CountUp to={7} /> },
+  ];
+  return (
+    <section className="relative bg-ocean text-sand py-16 md:py-20">
+      <FlagStripe className="absolute top-0 left-0" />
+      <FlagStripe className="absolute bottom-0 left-0" />
+      <div className="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-y-10">
+        {stats.map((s, i) => (
+          <Reveal key={i} delay={0.1 + i * 0.12} className="text-center md:border-l md:first:border-l-0 border-white/10">
+            <div className="text-4xl md:text-6xl font-bold tracking-tight text-[#FFD700] tabular-nums">{s.node}</div>
+            <div className="mt-3 text-[10px] md:text-xs uppercase tracking-[0.3em] text-sand/60">{s.label}</div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+const MARQUEE_COPY: Record<SiteLang, string[]> = {
+  es: ['36 años de tradición familiar', 'Comida típica costarricense', 'Playa Hermosa, Guanacaste', 'Pura Vida'],
+  en: ['36 years of family tradition', 'Traditional Costa Rican food', 'Playa Hermosa, Guanacaste', 'Pura Vida'],
+  fr: ['36 ans de tradition familiale', 'Cuisine traditionnelle costaricienne', 'Playa Hermosa, Guanacaste', 'Pura Vida'],
+  de: ['36 Jahre Familientradition', 'Traditionelle costa-ricanische Küche', 'Playa Hermosa, Guanacaste', 'Pura Vida'],
+};
+
+// Endless, slow ribbon of brand phrases between sections.
+const Marquee = ({ lang }: { lang: SiteLang }) => {
+  const reduce = useReducedMotion();
+  const phrases = MARQUEE_COPY[lang];
+  const row = (
+    <div className="flex shrink-0 items-center">
+      {phrases.map((p, i) => (
+        <span key={i} className="flex items-center text-2xl md:text-4xl font-bold uppercase tracking-tight text-ocean/90 whitespace-nowrap">
+          <span className="px-6 md:px-10">{p}</span>
+          <span className="text-coral text-xl md:text-2xl">✦</span>
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    <div className="bg-[#F9F7F2] border-y border-ocean/10 py-6 md:py-8 overflow-hidden" aria-hidden="true">
+      <motion.div
+        className="flex w-max"
+        animate={reduce ? undefined : { x: ['0%', '-50%'] }}
+        transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+      >
+        {row}{row}{row}{row}
+      </motion.div>
+    </div>
+  );
+};
 
 const HorizontalTabsMenu = ({ onAdd, t }: {
   onAdd: (item: any) => void;
@@ -6093,6 +6403,9 @@ export default function App() {
   }, []);
 
   const [isScrolled, setIsScrolled] = useState(false);
+  // Smart header: slides away while scrolling down, returns on any scroll up
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const lastScrollY = useRef(0);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -6103,6 +6416,12 @@ export default function App() {
 
   useEffect(() => {
     const handleScroll = () => {
+      const y = window.scrollY;
+      const dy = y - lastScrollY.current;
+      if (Math.abs(dy) > 6) {
+        setHeaderHidden(dy > 0 && y > 500);
+        lastScrollY.current = y;
+      }
       if (window.scrollY > 50) {
         setIsScrolled(true);
       } else {
@@ -7103,10 +7422,12 @@ export default function App() {
 
       {/* --- Header --- */}
       <header 
-        className={`fixed top-0 left-0 w-full z-[100] transition-all duration-400 ease-in-out ${
+        className={`site-header fixed top-0 left-0 w-full z-[100] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          headerHidden && !mobileMenuOpen ? '-translate-y-full' : 'translate-y-0'
+        } ${
           isScrolled 
-            ? 'bg-[#0D1721]/80 backdrop-blur-[10px] py-3 shadow-2xl' 
-            : 'bg-[#0D1721] py-6'
+            ? 'bg-[#0D1721]/85 backdrop-blur-md py-3 shadow-[0_10px_30px_rgba(0,0,0,0.25)] border-b border-white/[0.06]' 
+            : 'bg-gradient-to-b from-[#0D1721]/90 via-[#0D1721]/40 to-transparent py-6 border-b border-transparent'
         }`}
       >
         <div className="w-full px-[4%]">
@@ -7114,15 +7435,15 @@ export default function App() {
           <div className="flex items-center justify-between">
             
             {/* 1. Izquierda: Navegación (flex-1 para ocupar un tercio) */}
-            <nav className="hidden lg:flex flex-1 items-center justify-start gap-[25px] lg:gap-[20px]">
-              <a href="#menu" className="text-[13px] lg:text-[12px] font-sans font-light uppercase tracking-[2px] text-white hover:text-[#F27F57] transition-all duration-300 whitespace-nowrap">{t.nav.menu}</a>
-              <a href="#about" className="text-[13px] lg:text-[12px] font-sans font-light uppercase tracking-[2px] text-white hover:text-[#F27F57] transition-all duration-300 whitespace-nowrap">{t.nav.about}</a>
-              <a href="#location" className="text-[13px] lg:text-[12px] font-sans font-light uppercase tracking-[2px] text-white hover:text-[#F27F57] transition-all duration-300 whitespace-nowrap">{t.nav.location}</a>
-              <a href="#services" className="text-[13px] lg:text-[12px] font-sans font-light uppercase tracking-[2px] text-white hover:text-[#F27F57] transition-all duration-300 whitespace-nowrap">{t.nav.services}</a>
+            <nav className="hidden min-[1360px]:flex flex-1 items-center justify-start gap-[26px]">
+              <a href="#menu" className="nav-link hdr-in" style={{ animationDelay: `${0.15 + 1 * 0.07}s` }}>{t.nav.menu}</a>
+              <a href="#about" className="nav-link hdr-in" style={{ animationDelay: `${0.15 + 2 * 0.07}s` }}>{t.nav.about}</a>
+              <a href="#location" className="nav-link hdr-in" style={{ animationDelay: `${0.15 + 3 * 0.07}s` }}>{t.nav.location}</a>
+              <a href="#services" className="nav-link hdr-in" style={{ animationDelay: `${0.15 + 4 * 0.07}s` }}>{t.nav.services}</a>
               <a 
                 href="#galeria" 
                 onClick={(e) => { e.preventDefault(); setGalleryOpen(true); }}
-                className="text-[13px] lg:text-[12px] font-sans font-light uppercase tracking-[2px] text-white hover:text-[#F27F57] transition-all duration-300 whitespace-nowrap"
+                className="nav-link hdr-in" style={{ animationDelay: `${0.15 + 5 * 0.07}s` }}
               >
                 {t.nav.galeria}
               </a>
@@ -7131,16 +7452,18 @@ export default function App() {
             {/* 2. Centro: Logo (flex-1 y justify-center para centrado absoluto) */}
             <div className="flex-1 flex justify-center">
               <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: -14, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ scale: 1.04 }}
                 className="flex-none"
               >
                 <a href="#" className="block">
                   <img 
-                    src="/logo/logo.webp" 
+                    src="/logo/logo-header.webp" 
                     alt="Restaurante Víquez" 
-                    className={`h-auto w-auto object-contain transition-all duration-400 brightness-110 ${
-                      isScrolled ? 'max-h-[50px] md:max-h-[60px]' : 'max-h-[75px] md:max-h-[95px]'
+                    className={`h-auto w-auto object-contain transition-all duration-500 drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)] ${
+                      isScrolled ? 'max-h-[40px] md:max-h-[46px]' : 'max-h-[54px] md:max-h-[66px]'
                     }`}
                     referrerPolicy="no-referrer"
                   />
@@ -7150,26 +7473,28 @@ export default function App() {
 
             {/* 3. Derecha: Acciones y Utilidades (flex-1 y justify-end) */}
             <div className="flex-1 flex items-center justify-end gap-[15px] lg:gap-[25px]">
-              <div className="hidden lg:flex items-center gap-[15px] lg:gap-[20px]">
+              <div className="hidden min-[1360px]:flex items-center gap-[18px]">
                 <a 
                   href="#menu" 
-                  className="header-btn header-btn-order whitespace-nowrap !px-4 lg:!px-6"
+                  className="header-btn header-btn-order hdr-in whitespace-nowrap !px-5"
+                  style={{ animationDelay: '0.55s' }}
                 >
                   {t.nav.order}
                 </a>
                 <a 
                   href="#reserve" 
-                  className="header-btn header-btn-reserve whitespace-nowrap !px-4 lg:!px-6"
+                  className="header-btn header-btn-reserve hdr-in whitespace-nowrap !px-5"
+                  style={{ animationDelay: '0.65s' }}
                 >
                   {t.nav.reserve}
                 </a>
-                <div className="pl-4 border-l border-white/10">
+                <div className="pl-4 border-l border-white/10 hdr-in" style={{ animationDelay: '0.75s' }}>
                   <LanguageSelector currentLang={lang} onLangChange={setLang} />
                 </div>
               </div>
 
               {/* Mobile Toggle: Visible en tablets y móviles (lg:hidden) */}
-              <button className="lg:hidden text-white p-2 hover:text-[#F27F57] transition-colors" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              <button className="min-[1360px]:hidden text-white p-2 hover:text-[#F27F57] transition-colors" aria-label="Menu" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
                 {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
               </button>
             </div>
@@ -7186,20 +7511,20 @@ export default function App() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm min-[1360px]:hidden"
             />
             <motion.div 
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 h-full w-[80%] max-w-sm z-[70] bg-[#111D2B] shadow-2xl flex flex-col p-8 overflow-y-auto lg:hidden"
+              className="fixed top-0 right-0 h-full w-[80%] max-w-sm z-[70] bg-[#111D2B] shadow-2xl flex flex-col p-8 overflow-y-auto min-[1360px]:hidden"
             >
               <div className="flex justify-between items-center mb-12">
                 <img 
-                  src="/logo/logo.webp" 
+                  src="/logo/logo-header.webp" 
                   alt="Logo Coco Víquez" 
-                  className="h-12 w-auto object-contain brightness-110"
+                  className="h-10 w-auto object-contain"
                   referrerPolicy="no-referrer"
                 />
                 <button onClick={() => setMobileMenuOpen(false)} className="text-white hover:text-[#F27F57] transition-colors">
@@ -7295,55 +7620,50 @@ export default function App() {
                 unchanged while the heading finally says what the site is about. */}
             <h1 className="text-3xl sm:text-4xl md:text-7xl lg:text-8xl font-bold text-sand tracking-tight leading-tight">
               <span className="sr-only">{t.hero.seoHeading} — </span>
-              {t.hero.line1}
+              <HeroWords text={t.hero.line1} />
             </h1>
-            <div className="w-16 md:w-24 h-0.5 bg-coral/50 my-2" />
-            <h2 className="text-lg sm:text-2xl md:text-4xl lg:text-5xl font-medium text-sand/90 tracking-[0.15em] md:tracking-[0.2em] uppercase">
+            <motion.div className="w-16 md:w-24 h-0.5 bg-coral/50 my-2" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1, ease: REVEAL_EASE, delay: 1 }} />
+            <motion.h2
+              className="text-lg sm:text-2xl md:text-4xl lg:text-5xl font-medium text-sand/90 tracking-[0.15em] md:tracking-[0.2em] uppercase"
+              initial={{ opacity: 0, letterSpacing: '0.5em' }}
+              animate={{ opacity: 1, letterSpacing: '0.2em' }}
+              transition={{ duration: 1.6, ease: REVEAL_EASE, delay: 1.1 }}
+            >
               {t.hero.line2}
-            </h2>
+            </motion.h2>
           </div>
-          <div className="flex justify-center">
+          <motion.div className="flex justify-center" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: REVEAL_EASE, delay: 1.6 }}>
             <a 
               href="#reserve" 
               className="w-[85%] sm:w-auto inline-block bg-coral text-white px-10 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-white hover:text-coral transition-all shadow-xl text-center"
             >
               {t.nav.reserve}
             </a>
-          </div>
+          </motion.div>
         </div>
+        <ScrollCue />
       </section>
 
       {/* --- About Us (Asymmetric) --- */}
       <section id="about" className="py-24 bg-sand relative overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center gap-16">
-            <motion.div 
-              whileInView={{ opacity: 1, x: 0 }}
-              initial={{ opacity: 0, x: -50 }}
-              viewport={{ once: true }}
-              className="w-full md:w-1/2 relative"
-            >
-              <div className="asymmetric-shape overflow-hidden rounded-2xl shadow-2xl">
-                <img loading="lazy" decoding="async"
-                  src="/historia.webp"
-                  alt="Restaurante Víquez"
-                  className="w-full h-[500px] object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-6 -right-6 glass bg-coral/20 p-8 rounded-2xl hidden md:block">
+            <div className="w-full md:w-1/2 relative">
+              <RevealImage
+                src="/historia.webp"
+                alt="Restaurante Víquez"
+                className="asymmetric-shape rounded-2xl shadow-2xl"
+                imgClassName="h-[500px]"
+              />
+              <Reveal delay={0.9} y={20} className="absolute -bottom-6 -right-6 glass bg-coral/20 p-8 rounded-2xl hidden md:block">
                 <img loading="lazy" decoding="async" src={t.about.src} className="h-10 w-auto object-contain mx-auto" alt="Logo" />
-              </div>
-            </motion.div>
+              </Reveal>
+            </div>
 
-            <motion.div 
-              whileInView={{ opacity: 1, x: 0 }}
-              initial={{ opacity: 0, x: 50 }}
-              viewport={{ once: true }}
-              className="w-full md:w-1/2"
-            >
-              <h2 className="text-4xl md:text-5xl font-bold mb-8 text-ocean">{t.about.title}</h2>
+            <div className="w-full md:w-1/2">
+              <RevealTitle className="text-4xl md:text-5xl font-bold mb-8 text-ocean" delay={0.15}>{t.about.title}</RevealTitle>
               <div className="text-lg text-ocean/80 leading-relaxed mb-8">
-                <p className="mb-4">{t.about.summary}</p>
+                <Reveal delay={0.35}><p className="mb-4">{t.about.summary}</p></Reveal>
                 
                 <AnimatePresence>
                   {isExpanded && (
@@ -7398,7 +7718,8 @@ export default function App() {
                   }
 
                   return (
-                    <div key={idx} className="feature-badge-container group">
+                    <Reveal key={idx} delay={0.55 + idx * 0.12}>
+                    <div className="feature-badge-container group">
                       <div className="feature-icon-badge">
                         {CustomIcon}
                       </div>
@@ -7406,26 +7727,36 @@ export default function App() {
                         {feature.text}
                       </span>
                     </div>
+                    </Reveal>
                   );
                 })}
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
+
+      <StatsBand lang={lang} />
 
       {/* --- Special Services Section --- */}
       <section id="services" className="py-24 bg-[#F9F7F2] relative overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-ocean">{t.services.title}</h2>
-            <div className="w-24 h-1 bg-coral mx-auto" />
+            <RevealTitle className="text-4xl md:text-5xl font-bold mb-4 text-ocean">{t.services.title}</RevealTitle>
+            <motion.div
+              className="w-24 h-1 bg-coral mx-auto origin-center"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: REVEAL_EASE, delay: 0.4 }}
+            />
           </div>
 
+          {/* Cards stack one per row on phones, so each already enters on its own — no cascade delay there */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 items-stretch">
-            {t.services.items.slice(0, 4).map((item: any) => (
+            {t.services.items.slice(0, 4).map((item: any, idx: number) => (
+              <Reveal key={item.id} delay={typeof window !== 'undefined' && window.innerWidth < 640 ? 0.1 : 0.2 + idx * 0.15} y={48} className="h-full">
               <ServiceCard 
-                key={item.id} 
                 item={item} 
                 cta={t.services.cta} 
                 reserveNote={t.services.reserveNote} 
@@ -7453,6 +7784,7 @@ export default function App() {
                 onSelectService={setSelectedResService}
                 servicioTipo={item.id === 'clase' ? 'clases_cocina' : item.id}
               />
+              </Reveal>
             ))}
           </div>
 
@@ -7519,20 +7851,24 @@ export default function App() {
         </div>
       </section>
 
+      <Marquee lang={lang} />
+
       {/* --- Digital Menu (Modern Accordion) --- */}
       <section id="menu" className="py-24 bg-ocean text-sand relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(242,127,87,0.05),transparent_70%)]" />
         <div className="container mx-auto px-6 relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tighter">{t.menu.title}</h2>
+            <RevealTitle className="text-4xl md:text-5xl font-bold mb-4 tracking-tighter">{t.menu.title}</RevealTitle>
             <div className="w-24 h-1 bg-coral mx-auto rounded-full" />
           </div>
 
           <div className="max-w-4xl mx-auto">
-            <HorizontalTabsMenu
-              onAdd={addToCart}
-              t={t}
-            />
+            <Reveal delay={0.25} y={40}>
+              <HorizontalTabsMenu
+                onAdd={addToCart}
+                t={t}
+              />
+            </Reveal>
             {/* The printed menu is bilingual (es/en), so the link is only offered on those pages */}
             {(lang === 'es' || lang === 'en') && (
               <div className="mt-8 flex justify-center">
@@ -7560,7 +7896,7 @@ export default function App() {
 
             <div className="w-full lg:w-2/5 bg-ocean/40 backdrop-blur-md p-12 text-sand flex flex-col justify-between relative z-10 border-r border-white/5">
               <div>
-                <h2 className="text-3xl font-bold mb-6">{t.reservation.title}</h2>
+                <RevealTitle className="text-3xl font-bold mb-6">{t.reservation.title}</RevealTitle>
                 <motion.p 
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
@@ -8020,7 +8356,7 @@ export default function App() {
         >
           <div className="flex flex-col md:flex-row gap-12">
             <div className="w-full md:w-1/3">
-              <h2 className="text-4xl font-bold mb-6 tracking-tight">{t.nav.location}</h2>
+              <RevealTitle className="text-4xl font-bold mb-6 tracking-tight">{t.nav.location}</RevealTitle>
               <p className="text-ocean/70 mb-8 leading-relaxed">{t.footer.location}</p>
               <div className="space-y-8">
                 <a 
@@ -8118,7 +8454,7 @@ export default function App() {
         <div className="absolute inset-0 bg-white/70 z-10" />
         <div className="container mx-auto px-6 max-w-4xl relative z-20">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-ocean">{t.testimonials.title}</h2>
+            <RevealTitle className="text-4xl md:text-5xl font-bold mb-4 text-ocean">{t.testimonials.title}</RevealTitle>
             <div className="w-24 h-1 bg-coral mx-auto" />
           </div>
 
@@ -8186,116 +8522,109 @@ export default function App() {
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="mt-16 flex flex-col items-center">
-            <a 
-              href="https://www.google.com/maps/place/Coco+Viquez/@10.5775706,-85.6739663,768m/data=!3m1!1e3!4m18!1m9!3m8!1s0x8f9e2a1a6340a9a9:0xdb69f46dde6010cf!2sCoco+Viquez!8m2!3d10.5775653!4d-85.6713914!9m1!1b1!16s%2Fg%2F11c5bh6xbj!3m7!1s0x8f9e2a1a6340a9a9:0xdb69f46dde6010cf!8m2!3d10.5775653!4d-85.6713914!9m1!1b1!16s%2Fg%2F11c5bh6xbj?hl=es-419&entry=ttu&g_ep=EgoyMDI2MDQwMS4wIKXMDSoASAFQAw%3D%3D" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-block bg-gradient-to-r from-orange-400 to-amber-500 text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out shadow-xl animate-pulse-coral"
-            >
-              {t.testimonials.googleReview}
-            </a>
-            <a 
-              href="https://www.tripadvisor.com.mx/Restaurant_Review-g309246-d7778239-Reviews-Coco_Viquez-Playa_Hermosa_Province_of_Guanacaste.html" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="mt-[15px] inline-block bg-gradient-to-r from-orange-400 to-amber-500 text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out shadow-xl animate-pulse-coral"
-            >
-              {t.testimonials.tripadvisorReview}
-            </a>
-          </div>
+          {/* Review buttons */}
+          <ReviewButtons lang={lang} />
         </div>
       </section>
 
       {/* --- Footer --- */}
-      <footer className="pt-40 pb-24 bg-footer-navy footer-dots text-white/40 relative overflow-hidden">
+      <footer className="relative bg-footer-navy footer-dots text-white/60 overflow-hidden pt-24 md:pt-28 pb-24">
+        <FlagStripe className="absolute top-0 left-0" />
+        {(() => {
+          const f = FOOTER_COPY[lang] || FOOTER_COPY.es;
+          const colTitle = 'text-[11px] uppercase tracking-[0.3em] text-[#F27F57] font-semibold mb-5';
+          return (
+            <div className="container mx-auto px-6 max-w-6xl">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10">
+                {/* Brand */}
+                <Reveal className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left">
+                  <img loading="lazy" decoding="async"
+                    src="/logo/logo-header.webp"
+                    alt="Logo Coco Víquez"
+                    className="h-16 md:h-20 w-auto object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.4)]"
+                  />
+                  <p className="mt-5 text-sm leading-relaxed text-white/55 max-w-xs">{f.tagline}</p>
+                  <div className="mt-7 flex items-center gap-3">
+                    {[
+                      { label: 'Instagram', href: 'https://www.instagram.com/restaurantecocoviquez?igsh=MXM3M3Z6cjNldDV5cA==', accent: '#E1306C', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg> },
+                      { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100063755972804', accent: '#1877F2', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" /></svg> },
+                      { label: 'WhatsApp', href: 'https://wa.me/50689020888?text=%C2%A1Hola%2C%20Restaurante%20Coco%20V%C3%ADquez%21%20%F0%9F%91%8B%20Me%20gustar%C3%ADa%20consultar%20sobre%20disponibilidad%20para%20un%20servicio.%20%C2%BFPodr%C3%ADan%20ayudarme%20con%20m%C3%A1s%20informaci%C3%B3n%3F%20%C2%A1Gracias%21', accent: '#25D366', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.7 2.6 3 4.4 3.8.5.2.9.3 1.4.5.5.1 1 .1 1.4 0 .6-.1 1.1-.5 1.4-1 .2-.4.2-.8.2-1.2l-.4-.2z" /></svg> },
+                    ].map((sItem) => (
+                      <a
+                        key={sItem.label}
+                        href={sItem.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={sItem.label}
+                        style={{ ['--accent' as string]: sItem.accent }}
+                        className="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-white/70 transition-all duration-300 hover:-translate-y-1 hover:text-white hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
+                      >
+                        {sItem.icon}
+                      </a>
+                    ))}
+                  </div>
+                </Reveal>
+
+                {/* Info columns */}
+                <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-[1fr_1.15fr_1.45fr] gap-10 text-center sm:text-left">
+                  <Reveal delay={0.12}>
+                    <h3 className={colTitle}>{f.hoursTitle}</h3>
+                    <p className="text-white font-medium">{f.days}</p>
+                    <p className="mt-1 text-white/60 text-sm">7:00 AM – 9:00 PM</p>
+                  </Reveal>
+                  <Reveal delay={0.24}>
+                    <h3 className={colTitle}>{f.locTitle}</h3>
+                    <p className="text-white font-medium">{f.loc1}</p>
+                    <p className="mt-1 text-white/60 text-sm">Playa Hermosa, Guanacaste</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Restaurante+Coco+Viquez+Playa+Hermosa+Guanacaste"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group mt-4 inline-flex items-center gap-1.5 text-sm text-white/80 hover:text-[#F27F57] transition-colors"
+                    >
+                      <MapPin size={15} />
+                      <span className="border-b border-white/20 group-hover:border-[#F27F57] transition-colors">{f.directions}</span>
+                    </a>
+                  </Reveal>
+                  <Reveal delay={0.36}>
+                    <h3 className={colTitle}>{f.contactTitle}</h3>
+                    <a href="tel:+50626720029" className="flex items-center justify-center sm:justify-start gap-2 text-white font-medium hover:text-[#F27F57] transition-colors">
+                      <Phone size={15} className="text-white/50" /> +506 2672 0029
+                    </a>
+                    <a href="https://wa.me/50689020888" target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center justify-center sm:justify-start gap-2 text-white/70 text-sm hover:text-[#25D366] transition-colors">
+                      <MessageCircle size={15} className="text-white/50" /> WhatsApp +506 8902 0888
+                    </a>
+                    <a href="mailto:restaurantecocoviquezph@gmail.com" className="mt-2 flex items-center justify-center sm:justify-start gap-2 text-white/70 text-sm hover:text-[#F27F57] transition-colors break-words">
+                      <Mail size={15} className="text-white/50 shrink-0" /> restaurantecocoviquezph@gmail.com
+                    </a>
+                  </Reveal>
+                </div>
+              </div>
+
+              {/* Bottom bar */}
+              <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-5">
+                <p className="text-xs text-white/45 tracking-wide text-center md:text-left">
+                  © {new Date().getFullYear()} Restaurante Coco Víquez. {f.rights}
+                </p>
+                <div className="flex items-center gap-6">
+                  <button
+                    onClick={() => setLegalModal({ isOpen: true, type: 'terms' })}
+                    className="text-[10px] md:text-[11px] text-white/45 hover:text-white transition-colors uppercase tracking-[0.2em]"
+                  >
+                    {f.terms}
+                  </button>
+                  <button
+                    onClick={() => setLegalModal({ isOpen: true, type: 'privacy' })}
+                    className="text-[10px] md:text-[11px] text-white/45 hover:text-white transition-colors uppercase tracking-[0.2em]"
+                  >
+                    {f.privacy}
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
         <div className="container mx-auto px-6 flex flex-col items-center">
-          {/* Logo Section */}
-          <div className="mb-20">
-            <img loading="lazy" decoding="async" 
-              src="/logo/logo.webp" 
-              alt="Logo Coco Víquez" 
-              className="h-32 md:h-48 w-auto object-contain"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-
-          {/* Social Media Section */}
-          <div className="flex items-center space-x-12 mb-14">
-            <a 
-              href="https://www.instagram.com/restaurantecocoviquez?igsh=MXM3M3Z6cjNldDV5cA==" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="transition-all duration-300 hover:scale-110"
-              aria-label="Instagram"
-            >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="24" height="24" rx="6" fill="url(#ig-grad)"/>
-                <path d="M12 6.865c-2.836 0-5.135 2.299-5.135 5.135s2.299 5.135 5.135 5.135 5.135-2.299 5.135-5.135-2.299-5.135-5.135-5.135zm0 8.423c-1.816 0-3.288-1.472-3.288-3.288s1.472-3.288 3.288-3.288 3.288 1.472 3.288 3.288-1.472 3.288-3.288 3.288zm5.338-8.891c0 .654-.531 1.185-1.185 1.185s-1.185-.531-1.185-1.185.531-1.185 1.185-1.185 1.185.531 1.185 1.185z" fill="white"/>
-                <defs>
-                  <radialGradient id="ig-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(5.04 20.16) rotate(-45) scale(26.88)">
-                    <stop stopColor="#FED011"/>
-                    <stop offset=".25" stopColor="#F77737"/>
-                    <stop offset=".5" stopColor="#E1306C"/>
-                    <stop offset=".75" stopColor="#C13584"/>
-                    <stop offset="1" stopColor="#833AB4"/>
-                  </radialGradient>
-                </defs>
-              </svg>
-            </a>
-            <a 
-              href="https://www.facebook.com/profile.php?id=100063755972804" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="transition-all duration-300 hover:scale-110"
-              aria-label="Facebook"
-            >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="12" fill="#1877F2"/>
-                <path d="M14.5 12h-2v7h-3v-7h-1.5v-2.5h1.5v-1.5c0-2.2 1.1-3.5 3.5-3.5h2v2.5h-1.2c-1 0-1.3.5-1.3 1.3v1.2h2.5l-.5 2.5z" fill="white"/>
-              </svg>
-            </a>
-            <a 
-              href="https://wa.me/50689020888?text=%C2%A1Hola%2C%20Restaurante%20Coco%20V%C3%ADquez%21%20%F0%9F%91%8B%20Me%20gustar%C3%ADa%20consultar%20sobre%20disponibilidad%20para%20un%20servicio.%20%C2%BFPodr%C3%ADan%20ayudarme%20con%20m%C3%A1s%20informaci%C3%B3n%3F%20%C2%A1Gracias%21" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="transition-all duration-300 hover:scale-110"
-              aria-label="WhatsApp"
-            >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="12" fill="#25D366"/>
-                <path d="M16.6 14.1c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.4.1-.1.2-.5.6-.6.7-.1.1-.2.1-.4 0-.2-.1-.9-.3-1.7-1-.6-.5-1-1.2-1.1-1.3-.1-.2 0-.3.1-.4.1-.1.2-.2.3-.3.1-.1.1-.2.2-.3.1-.1 0-.2 0-.3-.1-.2-.4-.9-.5-1.2-.1-.3-.3-.3-.4-.3h-.4c-.2 0-.4.1-.6.3-.2.2-.7.7-.7 1.7s.7 2 1 2.2c.1.1 2.1 3.2 5 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.2-.5 1.4-1 .2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="white"/>
-              </svg>
-            </a>
-          </div>
-
-          {/* Divider Line */}
-          <div className="w-full max-w-5xl border-t border-gray-700/30 mb-12" />
-
-          {/* Copyright and Legal Section */}
-          <div className="flex flex-col md:flex-row justify-between items-center w-full max-w-5xl gap-8">
-            <div className="text-center md:text-left">
-              <p className="text-xs md:text-sm text-gray-400 font-sans tracking-wide">
-                © 2026 Restaurante Víquez. Todos los derechos reservados.
-              </p>
-            </div>
-            <div className="flex items-center space-x-8">
-              <button
-                onClick={() => setLegalModal({ isOpen: true, type: 'terms' })}
-                className="text-[10px] md:text-xs text-gray-500 hover:text-white transition-colors uppercase tracking-widest font-medium"
-              >
-                Términos y Condiciones
-              </button>
-              <button
-                onClick={() => setLegalModal({ isOpen: true, type: 'privacy' })}
-                className="text-[10px] md:text-xs text-gray-500 hover:text-white transition-colors uppercase tracking-widest font-medium"
-              >
-                Política de Privacidad
-              </button>
-            </div>
-          </div>
-
           {/* Powered by DGREAT.AI Logo */}
           <div className="mt-8 pt-8 border-t border-gray-700/30 flex flex-col items-center gap-2">
             <span className="text-[11px] uppercase tracking-[0.3em] text-gray-400">Powered by</span>
@@ -8363,11 +8692,11 @@ export default function App() {
               className={`flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] font-bold group transition-all duration-300 ${
                 isAdmin && !showAdmin 
                   ? 'text-[#F27F57] opacity-100 hover:text-[#ff8a50] scale-105' 
-                  : 'text-white/30 hover:text-white opacity-60 hover:opacity-100'
+                  : 'text-white/30 hover:text-white opacity-40 hover:opacity-100'
               }`}
             >
               <Lock size={12} className={`group-hover:scale-110 transition-transform ${isAdmin && !showAdmin ? 'text-[#F27F57]' : ''}`} />
-              <span>{isAdmin && !showAdmin ? 'VER PANEL DE CONTROL' : 'Admin'}</span>
+              <span className={isAdmin && !showAdmin ? '' : 'max-w-0 overflow-hidden group-hover:max-w-[80px] transition-all duration-300'}>{isAdmin && !showAdmin ? 'VER PANEL DE CONTROL' : 'Admin'}</span>
             </button>
           </div>
         </div>
