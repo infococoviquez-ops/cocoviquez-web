@@ -225,7 +225,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  if (req.query.secret !== process.env.PUSH_TRIGGER_SECRET) {
+  // Fail closed: if PUSH_TRIGGER_SECRET is ever missing from the environment,
+  // `undefined !== undefined` would be false and any caller could trigger
+  // notifications and customer emails without a secret.
+  const expectedSecret = process.env.PUSH_TRIGGER_SECRET;
+  if (!expectedSecret || req.query.secret !== expectedSecret) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 

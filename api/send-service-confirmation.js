@@ -12,6 +12,7 @@
 // never be extended to accept free-form HTML/content from the client.
 
 import { getEmailStrings, renderEmailHtml, escapeHtml } from './_lib/email-i18n.js';
+import { guardPublicEmail } from './_lib/guard.js';
 import { sendViaResend, resendConfigured, RESTAURANT_EMAIL } from './_lib/mailer.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -20,6 +21,8 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  if (!guardPublicEmail(req, res)) return;
 
   const { name, email, service, date, people, lang } = req.body || {};
 

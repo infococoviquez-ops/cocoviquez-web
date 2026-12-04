@@ -6,6 +6,7 @@
 // Sending from both would put two near-identical emails in the customer's inbox.
 
 import { notifyRestaurant, escapeHtml } from './_lib/mailer.js';
+import { guardPublicEmail } from './_lib/guard.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -13,6 +14,8 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  if (!guardPublicEmail(req, res)) return;
 
   const { name, email, date, time, guests, alergias } = req.body || {};
 

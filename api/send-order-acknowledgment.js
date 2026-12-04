@@ -3,6 +3,7 @@
 // instead of reporting a success that never happened.
 
 import { sendViaResend, resendConfigured, escapeHtml, RESTAURANT_EMAIL } from './_lib/mailer.js';
+import { guardPublicEmail } from './_lib/guard.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -10,6 +11,8 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  if (!guardPublicEmail(req, res)) return;
 
   const { name, email, total, itemCount } = req.body || {};
 
