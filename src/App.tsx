@@ -395,138 +395,140 @@ const translations = {
       extras: ['Arroz', 'Frijoles', 'Ensalada', 'Pico de Gallo', 'Chips Tortillas de Maíz', 'Tortilla Suave Harina de Maíz', 'Patacones', 'Plátano Maduro', 'Frijoles Molidos', 'Guacamole', 'Papas Fritas', 'Salsa de Nacho', 'Botella de Hot Sauce'],
       categories: [
         {
-          cat: 'Desayunos', ico: '☀️',
-          items: [
-            { n: 'Sándwich (Carne/Pollo/Jamón)', p: 6000, d: 'Con queso y proteína a elegir 🥪', tip: 'sandwich' },
-            {
-              n: 'Desayuno Típico',
-              p: 6000,
-              d: 'Incluye café y jugo natural. Elige tus acompañamientos:',
-              modal: 'acompanamiento',
-              flavors: [
-                'Pinto',
-                'Huevos',
-                'Tostadas baguette',
-                'Pancake',
-                'Plátano maduro',
-                'Natilla',
-                'Queso fresco',
-                'Salchichón'
-              ]
-            },
-            { n: 'Omelette', p: 6000, d: 'Ingredientes frescos 🍳', tip: 'omelette' }
-          ]
-        },
-        {
           cat: 'Buffets', ico: '🍽️',
           items: [
-            { n: 'Almuerzo/Cena Buffet', p: 6000, d: 'Proteína + 4 acompañamientos + Jugo natural 🥩', modal: 'buffet' },
-            {
-  n: 'Buffet Desayuno',
-  p: 6000,
-  d: 'Opciones completas + Bebida natural o Café. Elige tus acompañamientos:',
-  modal: 'acompanamiento',
-  flavors: [
-    'Pinto',
-    'Huevos',
-    'Tostadas baguette',
-    'Pancake',
-    'Plátano maduro',
-    'Natilla',
-    'Queso fresco',
-    'Salchichón'
-  ]
- }
+            { n: 'Buffet Desayuno', p: 6000, d: 'Todas las opciones del buffet + una bebida: café o jugo natural. No incluye repetición. Elige tus acompañamientos:', modal: 'acompanamiento', flavors: ['Pinto', 'Huevos', 'Tostadas baguette', 'Pancake', 'Plátano maduro', 'Natilla', 'Queso fresco', 'Salchichón'] },
+            { n: 'Almuerzo / Cena Buffet (Plato Completo)', p: 6000, d: '1 proteína (res, pescado, pollo o cerdo) + 4 acompañamientos + ensalada del buffet frío + jugo natural. No incluye repetición. 🥩', modal: 'buffet' }
           ]
         },
         {
           cat: 'Pastas', ico: '🍝',
           items: [
-            { n: 'Pasta Salsa de Tomate', p: 6500, d: 'Vegetariana: Con hongos, albahaca y queso parmesano. Incluye pan al ajillo 🌿', tip: 'tomato' },
-            { n: 'Pasta Salsa Blanca', p: 8000, d: 'Estilo Alfredo: Con hongos y pollo o jamón. Incluye pan al ajillo 🍗', tip: 'white' },
-            { n: 'Pasta con Camarones', p: 8000, d: 'Con salsa blanca y ajo. Incluye pan al ajillo 🍤' },
-            { n: 'Pasta al Ajillo de Pulpo', p: 8000, d: 'Pulpo fresco al ajillo. Incluye pan al ajillo 🐙' },
-            { n: 'Pasta al Ajillo de Camarón', p: 8000, d: 'Camarones al ajillo. Incluye pan al ajillo 🍤' },
-            { n: 'Pasta de Camarón y Pulpo', p: 9000, d: 'Mix de mariscos al ajillo. Incluye pan al ajillo 🐙🍤' }
-          ]
-        },
-        {
-          cat: 'Arroces', ico: '🍚',
-          items: [
-            { n: 'Arroz con Camarón', p: 8000, d: 'Clásico con camarones frescos 🍤', tip: 'rice' },
-            { n: 'Arroz con Pollo', p: 6500, d: 'Receta tradicional tica 🥥', tip: 'rice' },
-            { n: 'Arroz Cantones', p: 6500, d: 'Estilo oriental con carnes 🍚', tip: 'rice' },
-            { n: 'Arroz Mixto Mariscos', p: 9000, d: 'Pulpo, calamar y camarón 🥣', tip: 'rice' }
+            { n: 'Pasta Salsa de Tomate', p: 6500, d: 'Vegetariana, con hongos, albahaca y queso parmesano. Incluye pan al ajillo. 🌿', tip: 'tomato' },
+            { n: 'Pasta Salsa Blanca', p: 7500, d: 'Estilo Alfredo, con hongos y pollo o jamón. Incluye pan al ajillo. 🍗', tip: 'white' },
+            { n: 'Pasta con Camarones', p: 8500, d: 'Con salsa blanca y ajo. Incluye pan al ajillo. 🍤' },
+            { n: 'Pasta al Ajillo de Pulpo', p: 13500, d: 'Incluye pan al ajillo. 🐙' },
+            { n: 'Pasta al Ajillo de Camarón', p: 8000, d: 'Incluye pan al ajillo. 🍤' },
+            { n: 'Pasta de Camarón y Pulpo al Ajillo', p: 15000, d: 'Incluye pan al ajillo. 🐙🍤' },
+            { n: 'Pasta Frutos del Mar', p: 10000, d: 'Incluye pan al ajillo. 🦐' }
           ]
         },
         {
           cat: 'Mariscos', ico: '🐟',
           items: [
-            { n: 'Ceviche de Pescado (Loro)', p: 8000, d: 'Cocinada al momento. 🍋', modal: 'ceviche' },
-            { n: 'Ceviche de Camarón', p: 8000, d: 'Camarones frescos. 🍤', modal: 'ceviche' },
+            { n: 'Ceviche de Pescado (Loro)', p: 7500, d: 'Preparado al momento. 🍋', modal: 'ceviche' },
+            { n: 'Ceviche de Camarón', p: 8500, d: 'Camarones frescos. 🍤', modal: 'ceviche' },
             { n: 'Ceviche Mixto', p: 8500, d: 'Pescado y camarón. 🐟🍤', modal: 'ceviche' },
-            { n: 'Ceviche de Pulpo', p: 9000, d: 'Pulpo tierno. 🐙', modal: 'ceviche' },
-            { n: 'Ceviche Premium', p: 10000, d: 'Loro, Camarón y Pulpo. 🏆', modal: 'ceviche' },
-            { n: 'Sopa de Mariscos', p: 8000, d: 'Incluye arroz. 🥣', modal: 'sopa' },
-            { n: 'Camarón al Ajillo', p: 9000, d: '🍤', modal: 'acompañamientos' },
-            { n: 'Pescado Entero (Pargo Rojo)', p: 10000, d: 'Frito. 🐟', modal: 'acompañamientos' },
-            { n: 'Tacos de Pulpo', p: 8000, d: '🐙', modal: 'acompañamientos' },
-            { n: 'Pulpo (Parrilla o Ajillo)', p: 9000, d: '🐙', modal: 'acompañamientos' },
-            { n: 'Camarones Empanizados', p: 8000, d: '🍤', modal: 'acompañamientos' },
-            { n: 'Quesadilla de Camarón', p: 7500, d: '🧀🍤' }
+            { n: 'Ceviche de Pulpo', p: 13500, d: 'Pulpo tierno. 🐙', modal: 'ceviche' },
+            { n: 'Ceviche Premium', p: 13500, d: 'Loro, camarón y pulpo. 🏆', modal: 'ceviche' },
+            { n: 'Sopa de Mariscos', p: 8000, d: 'En agua o en leche, con arroz incluido. 🥣', modal: 'sopa' },
+            { n: 'Camarón al Ajillo', p: 8500, d: 'Incluye 2 acompañamientos a elegir. 🍤', modal: 'acompañamientos' },
+            { n: '⭐ Pescado Entero (Pargo Rojo)', p: 10500, d: 'Frito. ¡El plato estrella de la casa! 🐟' },
+            { n: 'Tacos de Pulpo', p: 13500, d: 'Incluye 2 acompañamientos a elegir. 🐙', modal: 'acompañamientos' },
+            { n: 'Pulpo a la Parrilla', p: 13500, d: '🐙🔥' },
+            { n: 'Pulpo al Ajillo', p: 13500, d: '🐙' },
+            { n: 'Camarones Grandes Empanizados', p: 9000, d: '🍤' },
+            { n: 'Quesadilla de Camarón', p: 7500, d: '🧀🍤' },
+            { n: 'Jalea de Mariscos', p: 16000, d: 'Pescado, aros de calamar, pulpo y camarones empanizados. 🦑🍤' }
+          ]
+        },
+        {
+          cat: 'Arroces', ico: '🍚',
+          items: [
+            { n: 'Arroz con Camarón', p: 8500, d: '🍤', tip: 'rice' },
+            { n: 'Arroz con Calamar', p: 8000, d: '🦑', tip: 'rice' },
+            { n: 'Arroz con Pulpo', p: 13500, d: '🐙', tip: 'rice' },
+            { n: 'Arroz con Pollo', p: 6500, d: 'Receta tradicional tica. 🍗', tip: 'rice' },
+            { n: 'Arroz Cantonés', p: 6500, d: '🍚', tip: 'rice' },
+            { n: 'Arroz con Mariscos', p: 9000, d: '🦐🦑', tip: 'rice' }
           ]
         },
         {
           cat: 'Snacks', ico: '🍟',
           items: [
-            { n: 'Orden de Papas Fritas', p: 3000, d: 'Clásicas y crujientes. 🍟' },
+            { n: 'Orden de Papas', p: 3500, d: '🍟' },
             { n: 'Dedos de Pescado o Pollo', p: 6500, d: 'Incluye 2 acompañamientos a elegir. 🐟🍗', modal: 'acompañamientos' },
-            { n: 'Víquez Fries', p: 6500, d: 'Papas con carne o pollo mechado, pico de gallo y queso. 🧀' },
-            { n: 'Nachos', p: 6500, d: 'Con frijoles molidos, queso fundido y pico de gallo. 🧀' },
-            { n: 'Quesadilla', p: 6500, d: 'Tortilla de harina con queso derretido. 🧀' },
-            { n: 'Pinchos - Skewers', p: 9000, d: 'Brochetas de carne y vegetales a la parrilla. 🥩🍢' },
-            { n: 'Taco Tico', p: 6000, d: 'Frito, relleno de carne. Estilo tradicional. 🇨🇷' },
-            { n: 'Tacos Mexicanos', p: 8000, d: '3 Tacos suaves con carne, cebolla y cilantro. 🇲🇽' },
-            { n: 'Tacos de Pescado o Camarón', p: 9000, d: '2 tacos con guarnición y aderezo especial. 🐟' },
-            { n: '2 Chalupas', p: 7000, d: 'Tortilla frita con frijoles, carne, repollo y salsas. 🌮' },
-            { n: 'Hamburguesa con Papas (Cheese Burger)', p: 6000, d: 'Carne, queso y papas fritas. 🍔' },
-            { n: 'Hamburguesa Regular', p: 6000, d: 'Sencilla, con sabor tradicional. 🍔' },
-            { n: 'Hamburguesa de Pollo', p: 6000, d: 'Con filet de pollo empanizado o a la parrilla. 🍗' },
-            { n: 'Quesadilla de Beef Steak', p: 7500, d: 'Tortilla de harina con carne asada y queso. 🥩' }
+            { n: 'Víquez Fries', p: 6500, d: 'Papas fritas con carne mechada o pollo, pico de gallo y queso. 🧀' },
+            { n: 'Nachos', p: 6500, d: '🧀' },
+            { n: 'Quesadilla', p: 6500, d: '🧀' },
+            { n: 'Pinchos', p: 8500, d: '🍢' },
+            { n: 'Taco Tico', p: 6000, d: 'Tortilla de maíz frita rellena de carne. 🇨🇷' },
+            { n: 'Tacos Mexicanos', p: 7500, d: '🇲🇽' },
+            { n: 'Tacos de Pescado o Camarón', p: 8500, d: '🐟🍤' },
+            { n: '2 Chalupas', p: 7000, d: '🌮' },
+            { n: 'Hamburguesa con Papas', p: 6500, d: '🍔' },
+            { n: 'Hamburguesa de Pollo', p: 6500, d: '🍗' },
+            { n: 'Hamburguesa Doble Torta Black Angus', p: 11000, d: 'Carne de Finca Las Nubes, San Carlos. 🍔' },
+            { n: 'Hamburguesa con Aros de Cebolla y Huevo Frito', p: 10000, d: '🍔🍳' },
+            { n: 'Quesadilla de Beef Steak', p: 7500, d: '🥩' },
+            { n: 'Sándwich de Pollo o Carne Mechada', p: 6000, d: '🥪', tip: 'sandwich' },
+            { n: 'Sándwich de Filet de Pollo', p: 7500, d: '🥪', tip: 'sandwich' },
+            { n: 'Sándwich de Beef Steak', p: 7000, d: '🥪', tip: 'sandwich' },
+            { n: 'Aros de Calamar Fritos', p: 8000, d: '🦑' },
+            { n: 'Guacamole con Chips', p: 6500, d: '🥑' }
           ]
         },
         {
           cat: 'Especialidades', ico: '🥩',
           items: [
-            { n: 'Cordon Blue', p: 8000, d: 'Pollo relleno de jamón y queso empanizado. Incluye 2 acompañamientos. 🍗', modal: 'acompañamientos' },
-            { n: 'Filet de Pollo / Pescado', p: 8500, d: 'A la plancha o al ajillo. Incluye 2 acompañamientos. 🐟🍗', modal: 'acompañamientos' },
-            { n: 'Carne o Pollo a la Parrilla', p: 8000, d: 'Corte premium a la brasa. Incluye 2 acompañamientos. 🥩🔥', modal: 'acompañamientos' },
-            { n: 'Bistec Casa', p: 8000, d: 'Receta tradicional de la casa. Incluye 2 acompañamientos. 🥩', modal: 'acompañamientos' },
-            { n: 'Milanesa de Pollo o Carne', p: 8000, d: 'Empanizado crujiente. Incluye 2 acompañamientos. 🥩🍗', modal: 'acompañamientos' },
-            { n: 'Carnitas', p: 8000, d: 'Fajitas de carne salteadas a la parrilla. Incluye 2 acompañamientos. 🥩', modal: 'acompañamientos' },
-            { n: 'Chifrijo', p: 8000, d: 'Capa de arroz, frijoles tiernos, chicharrón y pico de gallo. (Preguntar disponibilidad) 🥣' }
+            { n: 'Cordon Bleu', p: 8000, d: 'Incluye 2 acompañamientos a elegir. 🍗', modal: 'acompañamientos' },
+            { n: 'Filet de Pollo / Pescado', p: 8000, d: 'Al ajillo o empanizado. Incluye 2 acompañamientos. 🐟🍗', modal: 'acompañamientos' },
+            { n: 'Carne o Pollo a la Parrilla (Lomo Ancho)', p: 8000, d: 'Incluye 2 acompañamientos. 🥩🔥', modal: 'acompañamientos' },
+            { n: 'Bistec Casa (Lomo Ancho)', p: 8000, d: 'Incluye 2 acompañamientos. 🥩', modal: 'acompañamientos' },
+            { n: 'Milanesa de Pollo o Carne (Lomo Ancho)', p: 8000, d: 'Incluye 2 acompañamientos. 🥩🍗', modal: 'acompañamientos' },
+            { n: 'Carnitas de Cerdo o de Pollo', p: 8000, d: 'Incluye 2 acompañamientos. 🥩', modal: 'acompañamientos' },
+            { n: 'Chifrijo', p: 8000, d: '(Preguntar disponibilidad) 🥣' }
+          ]
+        },
+        {
+          cat: 'Vegetarianos', ico: '🥗',
+          items: [
+            { n: 'Pasta Alfredo de Hongos', p: 7500, d: '🍄', tip: 'white' },
+            { n: 'Pasta Pomodoro', p: 6500, d: '🍅', tip: 'tomato' },
+            { n: 'Arroz Vegetariano', p: 6500, d: '🥦', tip: 'rice' },
+            { n: 'Nachos Jalapeños con Hongos y Frijoles', p: 7500, d: '🌶️' },
+            { n: 'Ensalada Verde con Aceitunas', p: 7500, d: '🥗' },
+            { n: 'Ensalada de Frutas', p: 7500, d: '🍍' }
           ]
         },
         {
           cat: 'Bebidas', ico: '🍹',
           items: [
-            { tipo: 'header', n: 'REFRESCOS Y CAFÉ ☕' },
-            { n: 'Botella de Agua 700ml', p: 2000, d: 'Agua purificada.' },
-            { n: 'Fresco Natural del Día', p: 2000, d: 'Jugo natural preparado al momento.' },
+            { tipo: 'header', n: 'BEBIDAS 💧' },
+            { n: 'Acqua Panna o San Pellegrino', p: 4000, d: 'Agua.', modal: 'sabor', flavors: ['Acqua Panna', 'San Pellegrino'] },
+            { n: 'Botella de Agua', p: 1500, d: '💧' },
+            { n: 'Bebida Natural', p: 1500, d: 'Jugo natural preparado al momento.' },
             { n: 'Sodas - Gaseosa', p: 2000, d: 'Variedad de sabores.', modal: 'sabor', flavors: ['Fanta Naranja', 'Fanta Uva', 'Ginger Ale', 'Fanta Kolita', 'Coca-Cola', 'Coca-Cola Zero', 'Sprite', 'Monster', 'Tropical Melocotón', 'Tropical Blanco', 'Pepsi', 'Pepsi Zero', 'Root Beer', 'Gatorade'] },
-            { n: 'Batido Mixto', p: 4000, d: 'Smoothies de frutas naturales.', modal: 'sabor', flavors: ['Mango', 'Fresa', 'Piña', 'Mixto'], bases: ['Agua', 'Leche'], baseLabel: 'Elige la base (obligatorio):' },
-            { n: 'Café Britt Especial', p: 3500, d: 'Capuccino, Espresso, Latte o Café Frío.', modal: 'sabor', flavors: ['Capuccino', 'Espresso', 'Latte', 'Café Frío'] },
+            { tipo: 'header', n: 'BEBIDAS CALIENTES ☕' },
+            { n: 'Café Britt', p: 2500, d: 'Regular, capuccino, espresso, latte o ristretto.', modal: 'sabor', flavors: ['Regular', 'Capuccino', 'Espresso', 'Latte', 'Ristretto'] },
+            { n: 'Chocolate Caliente', p: 3500, d: '☕' },
+            { tipo: 'header', n: 'BEBIDAS FRÍAS 🧊' },
+            { n: 'Iced Coffee Vainilla o Chocolate', p: 4000, d: '🧋', modal: 'sabor', flavors: ['Vainilla', 'Chocolate'] },
+            { n: 'Chocolate Frío', p: 3500, d: '🍫' },
+            { n: 'Café Frío', p: 3500, d: '🧊' },
+            { n: 'Chocobanano', p: 4000, d: '🍌🍫' },
+            { tipo: 'header', n: 'SMOOTHIES 🥤' },
+            { n: 'Batido', p: 3000, d: 'Elige tu fruta.', modal: 'sabor', flavors: ['Mango', 'Fresa', 'Guanábana', 'Mora', 'Piña', 'Limonada con hierbabuena', 'Sandía', 'Papaya'], bases: ['Agua', 'Leche'], baseLabel: 'Elige la base (obligatorio):' },
+            { n: 'Batido Mixto', p: 4000, d: 'Combinación de frutas.', modal: 'sabor', flavors: ['Mango', 'Fresa', 'Guanábana', 'Mora', 'Piña', 'Limonada con hierbabuena', 'Sandía', 'Papaya'], bases: ['Agua', 'Leche'], baseLabel: 'Elige la base (obligatorio):' },
+            { tipo: 'header', n: 'CÓCTELES 🍸' },
+            { n: 'Cóctel', p: 5000, d: 'Happy hour de 4 pm a 6 pm.', modal: 'sabor', flavors: ['Piña Colada', 'Mojito', 'Margarita', 'Margarita Picante', 'Margarita de Fresa', 'Aperol Spritz'] },
             { tipo: 'header', n: 'CERVEZAS 🍺' },
             { n: 'Cerveza Nacional', p: 2000, d: 'Imperial (Light, Ultra, Silver) o Pilsen.', modal: 'sabor', flavors: ['Imperial', 'Imperial Light', 'Imperial Ultra', 'Imperial Silver', 'Pilsen'] },
-            { n: 'Cerveza Premium / Artesanal', p: 3500, d: 'Bavaria, Heineken, Corona o Artesanal (IPA/Lager).', modal: 'sabor', flavors: ['Bavaria', 'Heineken', 'Corona', 'Artesanal IPA', 'Artesanal Lager'] },
-            { tipo: 'header', n: 'VINOS Y LICORES 🍷' },
-            { n: 'Copa de Vino Seleccionada', p: 4000, d: 'Merlot, Cabernet, Sauvignon Blanc, Chardonnay.', modal: 'sabor', flavors: ['Merlot', 'Cabernet', 'Sauvignon Blanc', 'Chardonnay'] },
-            { n: 'Sangría', p: 5000, d: 'Receta de la casa.' },
-            { n: 'Cocktails', p: 5500, d: 'Margarita Picante, Margarita Tradicional o Vodka y Arándanos.', modal: 'sabor', flavors: ['Margarita Picante', 'Margarita Tradicional', 'Vodka y Arándanos'] },
-            { n: 'Seltzer', p: 3500, d: 'Adán y Eva.', modal: 'sabor', flavors: ['Frutos rojos', 'Maracuyá'] },
-            { n: 'Whisky Old Parr', p: 4000, d: 'Servido solo o en las rocas.' },
-            { n: 'Cacique Botella Regular', p: 10000, d: 'Guaro nacional — botella.' },
-            { n: 'Cacique Chiliguarro', p: 15000, d: 'Guaro nacional con receta chiliguarro.' }
+            { n: 'Cerveza Bavaria', p: 3000, d: 'Master, Gold o Light.', modal: 'sabor', flavors: ['Bavaria Master', 'Bavaria Gold', 'Bavaria Light'] },
+            { n: 'Cerveza Internacional', p: 3000, d: '🌍', modal: 'sabor', flavors: ['Heineken', 'Corona', 'Modelo', 'Modelo Negra', 'Sol', 'Heineken 0.0'] },
+            { n: 'Cerveza Artesanal de Costa Rica', p: 3500, d: 'IPA o Lager.', modal: 'sabor', flavors: ['IPA', 'Lager'] },
+            { tipo: 'header', n: 'LICORES 🥃' },
+            { n: 'Whisky Old Parr', p: 4000, d: 'Escocés.' },
+            { n: 'Ron Flor de Caña', p: 3500, d: '🥃' },
+            { n: 'Tequila', p: 3500, d: '🥃' },
+            { n: 'Cacique', p: 2500, d: 'Guaro nacional de caña.' },
+            { n: 'Vodka Tito\'s', p: 3500, d: '🥃' },
+            { n: 'Smirnoff', p: 3500, d: '🥃' },
+            { n: 'Seltzer Adán y Eva', p: 3500, d: '🫧' },
+            { tipo: 'header', n: 'VINOS 🍷' },
+            { n: 'Copa de Vino', p: 4000, d: '🍷', modal: 'sabor', flavors: ['Cabernet Sauvignon', 'Merlot', 'Sauvignon Blanc', 'Chardonnay', 'Pinot Grigio', 'Rosé'] },
+            { n: 'Sangría', p: 5000, d: '🍷🍊' },
+            { n: 'Botella de Vino', p: 20000, d: '🍾', modal: 'sabor', flavors: ['Cabernet Sauvignon', 'Merlot', 'Sauvignon Blanc', 'Chardonnay', 'Pinot Grigio', 'Rosé'] }
           ]
         }
       ],
@@ -543,16 +545,16 @@ const translations = {
       chooseSide: 'Elige tu acompañamiento:',
       cevicheSides: ['Chips de Maíz', 'Patacones con Pico de Gallo'],
       chooseSoupBase: 'Elige la base de tu sopa:',
-      soupBases: ['Base en Agua', 'Base en Crema'],
+      soupBases: ['En Agua', 'En Leche'],
       chooseSides2: 'Selecciona exactamente 2 acompañamientos:',
-      sideOptions: ['Arroz', 'Frijoles', 'Puré', 'Papas Fritas', 'Ensalada', 'Patacones', 'Vegetales'],
+      sideOptions: ['Arroz y Frijoles', 'Puré', 'Papas Fritas', 'Ensalada', 'Patacones', 'Vegetales al Vapor', 'Pan al Ajillo', 'Tortilla Palmeada'],
       chooseProteinLabel: 'Elige tu proteína (obligatorio):',
       proteinOptions: ['Cerdo', 'Pollo', 'Res', 'Pescado'],
       chooseSides4Label: 'Elige tus acompañamientos (hasta 4):',
       chooseSidesBreakfastLabel: 'Elige tus acompañamientos (obligatorio):',
       chooseEggStyleLabel: '¿Cómo quieres el huevo? (obligatorio)',
       eggStyles: ['Frito', 'Revuelto'],
-      buffetSideOptions: ['Arroz', 'Frijoles', 'Tortillas Tostadas', 'Puré / Yuca / Vegetales'],
+      buffetSideOptions: ['Arroz', 'Frijoles', 'Chips', 'Opción del Día'],
       addExtrasLabel: 'Añadir Extras (Opcional)',
       extrasPriceLabel: '— ₡2,500 / $5.00 c/u:',
       chefTipButton: 'Tip de Chef',
@@ -840,138 +842,140 @@ const translations = {
       extras: ['Rice', 'Beans', 'Salad', 'Pico de Gallo', 'Corn Tortilla Chips', 'Soft Flour Tortilla', 'Patacones (Fried Plantain)', 'Sweet Plantain', 'Refried Beans', 'Guacamole', 'French Fries', 'Nacho Sauce', 'Bottle of Hot Sauce'],
       categories: [
         {
-          cat: 'Breakfast', ico: '☀️',
-          items: [
-            { n: 'Sandwich (Beef/Chicken/Ham)', p: 6000, d: 'With cheese and protein of your choice 🥪', tip: 'sandwich' },
-            {
-              n: 'Traditional Breakfast',
-              p: 6000,
-              d: 'Includes coffee and fresh juice. Choose your sides:',
-              modal: 'acompanamiento',
-              flavors: [
-                'Gallo Pinto',
-                'Eggs',
-                'Baguette Toast',
-                'Pancake',
-                'Sweet Plantain',
-                'Sour Cream',
-                'Fresh Cheese',
-                'Sausage'
-              ]
-            },
-            { n: 'Omelette', p: 6000, d: 'Fresh ingredients 🍳', tip: 'omelette' }
-          ]
-        },
-        {
           cat: 'Buffets', ico: '🍽️',
           items: [
-            { n: 'Lunch/Dinner Buffet', p: 6000, d: 'Protein + 4 side dishes + Fresh juice 🥩', modal: 'buffet' },
-            {
-              n: 'Breakfast Buffet',
-              p: 6000,
-              d: 'Full options + Fresh drink or Coffee. Choose your sides:',
-              modal: 'acompanamiento',
-              flavors: [
-                'Gallo Pinto',
-                'Eggs',
-                'Baguette Toast',
-                'Pancake',
-                'Sweet Plantain',
-                'Sour Cream',
-                'Fresh Cheese',
-                'Sausage'
-              ]
-            }
+            { n: 'Breakfast Buffet', p: 6000, d: 'All buffet options + one drink: coffee or natural juice. No refills. Choose your sides:', modal: 'acompanamiento', flavors: ['Gallo Pinto', 'Eggs', 'Baguette Toast', 'Pancake', 'Sweet Plantain', 'Sour Cream', 'Fresh Cheese', 'Sausage'] },
+            { n: 'Lunch / Dinner Buffet (Full Plate)', p: 6000, d: '1 protein (beef, fish, chicken or pork) + 4 sides + salad from the salad buffet + natural juice. No refills. 🥩', modal: 'buffet' }
           ]
         },
         {
-          cat: 'Pasta', ico: '🍝',
+          cat: 'Pastas', ico: '🍝',
           items: [
-            { n: 'Tomato Sauce Pasta', p: 6500, d: 'Vegetarian: With mushrooms, basil and parmesan cheese. Includes garlic bread 🌿', tip: 'tomato' },
-            { n: 'White Sauce Pasta', p: 8000, d: 'Alfredo style: With mushrooms and chicken or ham. Includes garlic bread 🍗', tip: 'white' },
-            { n: 'Shrimp Pasta', p: 8000, d: 'With white sauce and garlic. Includes garlic bread 🍤' },
-            { n: 'Garlic Octopus Pasta', p: 8000, d: 'Fresh octopus in garlic sauce. Includes garlic bread 🐙' },
-            { n: 'Garlic Shrimp Pasta', p: 8000, d: 'Garlic shrimp. Includes garlic bread 🍤' },
-            { n: 'Shrimp and Octopus Pasta', p: 9000, d: 'Garlic seafood mix. Includes garlic bread 🐙🍤' }
-          ]
-        },
-        {
-          cat: 'Rice', ico: '🍚',
-          items: [
-            { n: 'Shrimp Rice', p: 8000, d: 'Classic with fresh shrimp 🍤', tip: 'rice' },
-            { n: 'Chicken Rice', p: 6500, d: 'Traditional Costa Rican recipe 🥥', tip: 'rice' },
-            { n: 'Cantonese Rice', p: 6500, d: 'Asian style with meats 🍚', tip: 'rice' },
-            { n: 'Mixed Seafood Rice', p: 9000, d: 'Octopus, squid and shrimp 🥣', tip: 'rice' }
+            { n: 'Pasta in Tomato Sauce', p: 6500, d: 'Vegetarian, with mushrooms, basil and parmesan cheese. Includes garlic bread. 🌿', tip: 'tomato' },
+            { n: 'Pasta in White Sauce', p: 7500, d: 'Alfredo style, with mushrooms and your choice of chicken or ham. Includes garlic bread. 🍗', tip: 'white' },
+            { n: 'Shrimp Pasta', p: 8500, d: 'With creamy white sauce and garlic. Includes garlic bread. 🍤' },
+            { n: 'Garlic Octopus Pasta', p: 13500, d: 'Includes garlic bread. 🐙' },
+            { n: 'Garlic Shrimp Pasta', p: 8000, d: 'Includes garlic bread. 🍤' },
+            { n: 'Garlic Shrimp & Octopus Pasta', p: 15000, d: 'Includes garlic bread. 🐙🍤' },
+            { n: 'Seafood Pasta', p: 10000, d: 'Includes garlic bread. 🦐' }
           ]
         },
         {
           cat: 'Seafood', ico: '🐟',
           items: [
-            { n: 'Fish Ceviche (Parrotfish)', p: 8000, d: 'Prepared fresh on the spot. 🍋', modal: 'ceviche' },
-            { n: 'Shrimp Ceviche', p: 8000, d: 'Fresh shrimp. 🍤', modal: 'ceviche' },
+            { n: 'Fish Ceviche (Parrot Fish)', p: 7500, d: 'Prepared à la minute. 🍋', modal: 'ceviche' },
+            { n: 'Shrimp Ceviche', p: 8500, d: 'Fresh shrimp. 🍤', modal: 'ceviche' },
             { n: 'Mixed Ceviche', p: 8500, d: 'Fish and shrimp. 🐟🍤', modal: 'ceviche' },
-            { n: 'Octopus Ceviche', p: 9000, d: 'Tender octopus. 🐙', modal: 'ceviche' },
-            { n: 'Premium Ceviche', p: 10000, d: 'Parrotfish, Shrimp and Octopus. 🏆', modal: 'ceviche' },
-            { n: 'Seafood Soup', p: 8000, d: 'Includes rice. 🥣', modal: 'sopa' },
-            { n: 'Garlic Shrimp', p: 9000, d: '🍤', modal: 'acompañamientos' },
-            { n: 'Whole Fish (Red Snapper)', p: 10000, d: 'Fried. 🐟', modal: 'acompañamientos' },
-            { n: 'Octopus Tacos', p: 8000, d: '🐙', modal: 'acompañamientos' },
-            { n: 'Octopus (Grilled or Garlic)', p: 9000, d: '🐙', modal: 'acompañamientos' },
-            { n: 'Breaded Shrimp', p: 8000, d: '🍤', modal: 'acompañamientos' },
-            { n: 'Shrimp Quesadilla', p: 7500, d: '🧀🍤' }
+            { n: 'Octopus Ceviche', p: 13500, d: 'Tender octopus. 🐙', modal: 'ceviche' },
+            { n: 'Premium Ceviche', p: 13500, d: 'Parrot fish, shrimp and octopus. 🏆', modal: 'ceviche' },
+            { n: 'Seafood Soup', p: 8000, d: 'Broth or creamy, rice included. 🥣', modal: 'sopa' },
+            { n: 'Garlic Shrimp', p: 8500, d: 'Includes 2 sides of your choice. 🍤', modal: 'acompañamientos' },
+            { n: '⭐ Whole Fish (Fried Red Snapper)', p: 10500, d: 'Fried. Our best seller! 🐟' },
+            { n: 'Octopus Tacos', p: 13500, d: 'Includes 2 sides of your choice. 🐙', modal: 'acompañamientos' },
+            { n: 'Grilled Octopus', p: 13500, d: '🐙🔥' },
+            { n: 'Garlic Octopus', p: 13500, d: '🐙' },
+            { n: 'Large Breaded Shrimp', p: 9000, d: '🍤' },
+            { n: 'Shrimp Quesadilla', p: 7500, d: '🧀🍤' },
+            { n: 'Mixed Fried Seafood', p: 16000, d: 'Fish, calamari rings, octopus and breaded shrimp. 🦑🍤' }
+          ]
+        },
+        {
+          cat: 'Rice', ico: '🍚',
+          items: [
+            { n: 'Rice with Shrimp', p: 8500, d: '🍤', tip: 'rice' },
+            { n: 'Rice with Squid', p: 8000, d: '🦑', tip: 'rice' },
+            { n: 'Rice with Octopus', p: 13500, d: '🐙', tip: 'rice' },
+            { n: 'Rice with Chicken', p: 6500, d: 'Traditional Costa Rican recipe. 🍗', tip: 'rice' },
+            { n: 'Cantonese Rice', p: 6500, d: '🍚', tip: 'rice' },
+            { n: 'Seafood Mix Rice', p: 9000, d: '🦐🦑', tip: 'rice' }
           ]
         },
         {
           cat: 'Snacks', ico: '🍟',
           items: [
-            { n: 'Order of French Fries', p: 3000, d: 'Classic and crispy. 🍟' },
-            { n: 'Fish or Chicken Fingers', p: 6500, d: 'Includes 2 side dishes of your choice. 🐟🍗', modal: 'acompañamientos' },
-            { n: 'Víquez Fries', p: 6500, d: 'Fries with shredded beef or chicken, pico de gallo and cheese. 🧀' },
-            { n: 'Nachos', p: 6500, d: 'With refried beans, melted cheese and pico de gallo. 🧀' },
-            { n: 'Quesadilla', p: 6500, d: 'Flour tortilla with melted cheese. 🧀' },
-            { n: 'Pinchos - Skewers', p: 9000, d: 'Grilled meat and vegetable skewers. 🥩🍢' },
-            { n: 'Taco Tico', p: 6000, d: 'Fried, filled with beef. Traditional style. 🇨🇷' },
-            { n: 'Mexican Tacos', p: 8000, d: '3 soft tacos with beef, onion and cilantro. 🇲🇽' },
-            { n: 'Fish or Shrimp Tacos', p: 9000, d: '2 tacos with side and special dressing. 🐟' },
-            { n: '2 Chalupas', p: 7000, d: 'Fried tortilla with beans, beef, cabbage and sauces. 🌮' },
-            { n: 'Burger with Fries (Cheeseburger)', p: 6000, d: 'Beef, cheese and french fries. 🍔' },
-            { n: 'Regular Burger', p: 6000, d: 'Simple, with traditional flavor. 🍔' },
-            { n: 'Chicken Burger', p: 6000, d: 'With breaded or grilled chicken fillet. 🍗' },
-            { n: 'Beef Steak Quesadilla', p: 7500, d: 'Flour tortilla with grilled steak and cheese. 🥩' }
+            { n: 'French Fries', p: 3500, d: '🍟' },
+            { n: 'Fish or Chicken Fingers', p: 6500, d: 'Includes 2 sides of your choice. 🐟🍗', modal: 'acompañamientos' },
+            { n: 'Víquez Fries', p: 6500, d: 'French fries with shredded beef or chicken, pico de gallo and cheese. 🧀' },
+            { n: 'Nachos', p: 6500, d: '🧀' },
+            { n: 'Quesadilla', p: 6500, d: '🧀' },
+            { n: 'Skewers', p: 8500, d: '🍢' },
+            { n: 'Taco Tico', p: 6000, d: 'Costa Rican fried corn roll with beef inside. 🇨🇷' },
+            { n: 'Mexican Tacos', p: 7500, d: '🇲🇽' },
+            { n: 'Fish or Shrimp Tacos', p: 8500, d: '🐟🍤' },
+            { n: '2 Chalupas', p: 7000, d: '🌮' },
+            { n: 'Cheeseburger with Fries', p: 6500, d: '🍔' },
+            { n: 'Chicken Fillet Burger', p: 6500, d: '🍗' },
+            { n: 'Double Black Angus Burger', p: 11000, d: 'Beef from Finca Las Nubes, San Carlos. 🍔' },
+            { n: 'Burger with Onion Rings and Fried Egg', p: 10000, d: '🍔🍳' },
+            { n: 'Beef Steak Quesadilla', p: 7500, d: '🥩' },
+            { n: 'Chicken or Shredded Beef Sandwich', p: 6000, d: '🥪', tip: 'sandwich' },
+            { n: 'Chicken Fillet Sandwich', p: 7500, d: '🥪', tip: 'sandwich' },
+            { n: 'Beef Steak Sandwich', p: 7000, d: '🥪', tip: 'sandwich' },
+            { n: 'Fried Calamari Rings', p: 8000, d: '🦑' },
+            { n: 'Guacamole and Chips', p: 6500, d: '🥑' }
           ]
         },
         {
-          cat: 'Specialties', ico: '🥩',
+          cat: 'Specials', ico: '🥩',
           items: [
-            { n: 'Cordon Bleu', p: 8000, d: 'Breaded chicken stuffed with ham and cheese. Includes 2 side dishes. 🍗', modal: 'acompañamientos' },
-            { n: 'Chicken / Fish Fillet', p: 8500, d: 'Grilled or garlic style. Includes 2 side dishes. 🐟🍗', modal: 'acompañamientos' },
-            { n: 'Grilled Beef or Chicken', p: 8000, d: 'Premium cut, chargrilled. Includes 2 side dishes. 🥩🔥', modal: 'acompañamientos' },
-            { n: 'House Steak', p: 8000, d: 'Traditional house recipe. Includes 2 side dishes. 🥩', modal: 'acompañamientos' },
-            { n: 'Chicken or Beef Milanese', p: 8000, d: 'Crispy breaded. Includes 2 side dishes. 🥩🍗', modal: 'acompañamientos' },
-            { n: 'Carnitas', p: 8000, d: 'Grilled sautéed beef fajitas. Includes 2 side dishes. 🥩', modal: 'acompañamientos' },
-            { n: 'Chifrijo', p: 8000, d: 'Layers of rice, tender beans, pork rinds and pico de gallo. (Ask for availability) 🥣' }
+            { n: 'Cordon Bleu', p: 8000, d: 'Includes 2 sides of your choice. 🍗', modal: 'acompañamientos' },
+            { n: 'Chicken / Local Fish Fillet', p: 8000, d: 'In garlic sauce or breaded. Includes 2 sides. 🐟🍗', modal: 'acompañamientos' },
+            { n: 'Grilled Steak or Chicken (Striploin)', p: 8000, d: 'Includes 2 sides. 🥩🔥', modal: 'acompañamientos' },
+            { n: 'House Steak (Striploin)', p: 8000, d: 'Includes 2 sides. 🥩', modal: 'acompañamientos' },
+            { n: 'Chicken or Beef Milanesa (Striploin)', p: 8000, d: 'Includes 2 sides. 🥩🍗', modal: 'acompañamientos' },
+            { n: 'Pork or Chicken Carnitas', p: 8000, d: 'Includes 2 sides. 🥩', modal: 'acompañamientos' },
+            { n: 'Chifrijo', p: 8000, d: '(Ask about availability) 🥣' }
+          ]
+        },
+        {
+          cat: 'Vegetarian', ico: '🥗',
+          items: [
+            { n: 'Mushroom Alfredo Pasta', p: 7500, d: '🍄', tip: 'white' },
+            { n: 'Pomodoro Pasta', p: 6500, d: '🍅', tip: 'tomato' },
+            { n: 'Vegetarian Rice', p: 6500, d: '🥦', tip: 'rice' },
+            { n: 'Jalapeño Nachos with Mushrooms and Beans', p: 7500, d: '🌶️' },
+            { n: 'Green Salad with Olives', p: 7500, d: '🥗' },
+            { n: 'Fruit Salad', p: 7500, d: '🍍' }
           ]
         },
         {
           cat: 'Drinks', ico: '🍹',
           items: [
-            { tipo: 'header', n: 'SODAS & COFFEE ☕' },
-            { n: '700ml Bottled Water', p: 2000, d: 'Purified water.' },
-            { n: 'Fresh Juice of the Day', p: 2000, d: 'Natural juice made to order.' },
-            { n: 'Sodas - Soft Drinks', p: 2000, d: 'Variety of flavors.', modal: 'sabor', flavors: ['Fanta Orange', 'Fanta Grape', 'Ginger Ale', 'Fanta Kolita', 'Coca-Cola', 'Coca-Cola Zero', 'Sprite', 'Monster', 'Tropical Peach', 'Tropical White', 'Pepsi', 'Pepsi Zero', 'Root Beer', 'Gatorade'] },
-            { n: 'Mixed Smoothie', p: 4000, d: 'Natural fruit smoothies.', modal: 'sabor', flavors: ['Mango', 'Strawberry', 'Pineapple', 'Mixed'], bases: ['Water', 'Milk'], baseLabel: 'Choose base (required):' },
-            { n: 'Special Britt Coffee', p: 3500, d: 'Cappuccino, Espresso, Latte or Iced Coffee.', modal: 'sabor', flavors: ['Cappuccino', 'Espresso', 'Latte', 'Iced Coffee'] },
+            { tipo: 'header', n: 'DRINKS 💧' },
+            { n: 'Acqua Panna or San Pellegrino', p: 4000, d: 'Water.', modal: 'sabor', flavors: ['Acqua Panna', 'San Pellegrino'] },
+            { n: 'Bottled Water', p: 1500, d: '💧' },
+            { n: 'Natural Juice', p: 1500, d: 'Freshly made natural juice.' },
+            { n: 'Sodas', p: 2000, d: 'Variety of flavors.', modal: 'sabor', flavors: ['Fanta Naranja', 'Fanta Uva', 'Ginger Ale', 'Fanta Kolita', 'Coca-Cola', 'Coca-Cola Zero', 'Sprite', 'Monster', 'Tropical Melocotón', 'Tropical Blanco', 'Pepsi', 'Pepsi Zero', 'Root Beer', 'Gatorade'] },
+            { tipo: 'header', n: 'HOT DRINKS ☕' },
+            { n: 'Café Britt', p: 2500, d: 'Regular, cappuccino, espresso, latte or ristretto.', modal: 'sabor', flavors: ['Regular', 'Cappuccino', 'Espresso', 'Latte', 'Ristretto'] },
+            { n: 'Hot Chocolate', p: 3500, d: '☕' },
+            { tipo: 'header', n: 'COLD DRINKS 🧊' },
+            { n: 'Vanilla or Chocolate Iced Coffee', p: 4000, d: '🧋', modal: 'sabor', flavors: ['Vanilla', 'Chocolate'] },
+            { n: 'Iced Chocolate', p: 3500, d: '🍫' },
+            { n: 'Iced Coffee', p: 3500, d: '🧊' },
+            { n: 'Chocobanano', p: 4000, d: '🍌🍫' },
+            { tipo: 'header', n: 'SMOOTHIES 🥤' },
+            { n: 'Smoothie', p: 3000, d: 'Choose your fruit.', modal: 'sabor', flavors: ['Mango', 'Strawberry', 'Soursop', 'Blackberry', 'Pineapple', 'Mint Lemonade', 'Watermelon', 'Papaya'], bases: ['Water', 'Milk'], baseLabel: 'Choose the base (required):' },
+            { n: 'Mixed Smoothie', p: 4000, d: 'A mix of fruits.', modal: 'sabor', flavors: ['Mango', 'Strawberry', 'Soursop', 'Blackberry', 'Pineapple', 'Mint Lemonade', 'Watermelon', 'Papaya'], bases: ['Water', 'Milk'], baseLabel: 'Choose the base (required):' },
+            { tipo: 'header', n: 'COCKTAILS 🍸' },
+            { n: 'Cocktail', p: 5000, d: 'Happy hour from 4 pm to 6 pm.', modal: 'sabor', flavors: ['Piña Colada', 'Mojito', 'Margarita', 'Spicy Margarita', 'Strawberry Margarita', 'Aperol Spritz'] },
             { tipo: 'header', n: 'BEERS 🍺' },
-            { n: 'National Beer', p: 2000, d: 'Imperial (Light, Ultra, Silver) or Pilsen.', modal: 'sabor', flavors: ['Imperial', 'Imperial Light', 'Imperial Ultra', 'Imperial Silver', 'Pilsen'] },
-            { n: 'Premium / Craft Beer', p: 3500, d: 'Bavaria, Heineken, Corona or Craft (IPA/Lager).', modal: 'sabor', flavors: ['Bavaria', 'Heineken', 'Corona', 'Craft IPA', 'Craft Lager'] },
-            { tipo: 'header', n: 'WINES & SPIRITS 🍷' },
-            { n: 'Selected Glass of Wine', p: 4000, d: 'Merlot, Cabernet, Sauvignon Blanc, Chardonnay.', modal: 'sabor', flavors: ['Merlot', 'Cabernet', 'Sauvignon Blanc', 'Chardonnay'] },
-            { n: 'Sangria', p: 5000, d: 'House recipe.' },
-            { n: 'Cocktails', p: 5500, d: 'Spicy Margarita, Traditional Margarita or Vodka and Cranberry.', modal: 'sabor', flavors: ['Spicy Margarita', 'Traditional Margarita', 'Vodka and Cranberry'] },
-            { n: 'Seltzer', p: 3500, d: 'Adán y Eva.', modal: 'sabor', flavors: ['Adán y Eva'] },
-            { n: 'Old Parr Whisky', p: 4000, d: 'Served neat or on the rocks.' },
-            { n: 'Cacique Regular Bottle', p: 10000, d: 'National guaro — full bottle.' },
-            { n: 'Cacique Chiliguarro', p: 15000, d: 'National guaro with chiliguarro recipe.' }
+            { n: 'Costa Rican Beer', p: 2000, d: 'Imperial (Light, Ultra, Silver) or Pilsen.', modal: 'sabor', flavors: ['Imperial', 'Imperial Light', 'Imperial Ultra', 'Imperial Silver', 'Pilsen'] },
+            { n: 'Bavaria Beer', p: 3000, d: 'Master, Gold or Light.', modal: 'sabor', flavors: ['Bavaria Master', 'Bavaria Gold', 'Bavaria Light'] },
+            { n: 'International Beer', p: 3000, d: '🌍', modal: 'sabor', flavors: ['Heineken', 'Corona', 'Modelo', 'Modelo Negra', 'Sol', 'Heineken 0.0'] },
+            { n: 'Costa Rican Craft Beer', p: 3500, d: 'IPA or Lager.', modal: 'sabor', flavors: ['IPA', 'Lager'] },
+            { tipo: 'header', n: 'LIQUORS & SPIRITS 🥃' },
+            { n: 'Old Parr Whisky', p: 4000, d: 'Scotch.' },
+            { n: 'Flor de Caña Rum', p: 3500, d: '🥃' },
+            { n: 'Tequila', p: 3500, d: '🥃' },
+            { n: 'Cacique', p: 2500, d: 'Costa Rican sugar cane liquor.' },
+            { n: 'Tito\'s Vodka', p: 3500, d: '🥃' },
+            { n: 'Smirnoff', p: 3500, d: '🥃' },
+            { n: 'Adán & Eva Seltzer', p: 3500, d: '🫧' },
+            { tipo: 'header', n: 'OUR WINE SELECTION 🍷' },
+            { n: 'Glass of Wine', p: 4000, d: '🍷', modal: 'sabor', flavors: ['Cabernet Sauvignon', 'Merlot', 'Sauvignon Blanc', 'Chardonnay', 'Pinot Grigio', 'Rosé'] },
+            { n: 'Sangria', p: 5000, d: '🍷🍊' },
+            { n: 'Bottle of Wine', p: 20000, d: '🍾', modal: 'sabor', flavors: ['Cabernet Sauvignon', 'Merlot', 'Sauvignon Blanc', 'Chardonnay', 'Pinot Grigio', 'Rosé'] }
           ]
         }
       ],
@@ -988,16 +992,16 @@ const translations = {
       chooseSide: 'Choose your side:',
       cevicheSides: ['Corn Chips', 'Patacones with Pico de Gallo'],
       chooseSoupBase: 'Choose your soup base:',
-      soupBases: ['Water-Based', 'Cream-Based'],
+      soupBases: ['Broth', 'Creamy'],
       chooseSides2: 'Select exactly 2 side dishes:',
-      sideOptions: ['Rice', 'Beans', 'Mashed Potatoes', 'French Fries', 'Salad', 'Patacones', 'Vegetables'],
+      sideOptions: ['Rice and Beans', 'Mashed Potato', 'French Fries', 'Salad', 'Patacones (Green Fried Plantain)', 'Steamed Vegetables', 'Garlic Bread', 'Handmade Tortilla'],
       chooseProteinLabel: 'Choose your protein (required):',
       proteinOptions: ['Pork', 'Chicken', 'Beef', 'Fish'],
       chooseSides4Label: 'Choose your side dishes (up to 4):',
       chooseSidesBreakfastLabel: 'Choose your sides (required):',
       chooseEggStyleLabel: 'How would you like your eggs? (required)',
       eggStyles: ['Fried', 'Scrambled'],
-      buffetSideOptions: ['Rice', 'Beans', 'Toasted Tortillas', 'Mashed Potatoes / Yuca / Vegetables'],
+      buffetSideOptions: ['Rice', 'Beans', 'Corn Chips', 'Side of the Day'],
       addExtrasLabel: 'Add Extras (Optional)',
       extrasPriceLabel: '— ₡2,500 / $5.00 each:',
       chefTipButton: "Chef's Tip",
@@ -1284,138 +1288,140 @@ const translations = {
       extras: ['Riz', 'Haricots', 'Salade', 'Pico de Gallo', 'Chips de Tortilla de Maïs', 'Tortilla Souple de Blé', 'Patacones (Banane Plantain Frite)', 'Banane Plantain Sucrée', 'Haricots Frits', 'Guacamole', 'Frites', 'Sauce Nacho', 'Bouteille de Sauce Piquante'],
       categories: [
         {
-          cat: 'Petits-déjeuners', ico: '☀️',
-          items: [
-            { n: 'Sandwich (Bœuf/Poulet/Jambon)', p: 6000, d: 'Avec fromage et protéine au choix 🥪', tip: 'sandwich' },
-            {
-              n: 'Petit-déjeuner Typique',
-              p: 6000,
-              d: 'Inclut café et jus naturel. Choisissez vos accompagnements :',
-              modal: 'acompanamiento',
-              flavors: [
-                'Gallo Pinto',
-                'Œufs',
-                'Toast Baguette',
-                'Pancake',
-                'Banane Plantain Sucrée',
-                'Crème Aigre',
-                'Fromage Frais',
-                'Saucisse'
-              ]
-            },
-            { n: 'Omelette', p: 6000, d: 'Ingrédients frais 🍳', tip: 'omelette' }
-          ]
-        },
-        {
           cat: 'Buffets', ico: '🍽️',
           items: [
-            { n: 'Buffet Déjeuner/Dîner', p: 6000, d: 'Protéine + 4 accompagnements + Jus naturel 🥩', modal: 'buffet' },
-            {
-              n: 'Buffet Petit-déjeuner',
-              p: 6000,
-              d: 'Options complètes + Boisson naturelle ou Café. Choisissez vos accompagnements :',
-              modal: 'acompanamiento',
-              flavors: [
-                'Gallo Pinto',
-                'Œufs',
-                'Toast Baguette',
-                'Pancake',
-                'Banane Plantain Sucrée',
-                'Crème Aigre',
-                'Fromage Frais',
-                'Saucisse'
-              ]
-            }
+            { n: 'Buffet Petit-Déjeuner', p: 6000, d: 'Toutes les options du buffet + une boisson : café ou jus naturel. Sans resservice. Choisissez vos accompagnements :', modal: 'acompanamiento', flavors: ['Gallo Pinto', 'Œufs', 'Toast Baguette', 'Pancake', 'Banane Plantain Sucrée', 'Crème Aigre', 'Fromage Frais', 'Saucisse'] },
+            { n: 'Buffet Déjeuner / Dîner (Assiette Complète)', p: 6000, d: '1 protéine (bœuf, poisson, poulet ou porc) + 4 accompagnements + salade du buffet froid + jus naturel. Sans resservice. 🥩', modal: 'buffet' }
           ]
         },
         {
           cat: 'Pâtes', ico: '🍝',
           items: [
-            { n: 'Pâtes Sauce Tomate', p: 6500, d: "Végétarien : Avec champignons, basilic et parmesan. Inclut du pain à l'ail 🌿", tip: 'tomato' },
-            { n: 'Pâtes Sauce Blanche', p: 8000, d: "Style Alfredo : Avec champignons et poulet ou jambon. Inclut du pain à l'ail 🍗", tip: 'white' },
-            { n: 'Pâtes aux Crevettes', p: 8000, d: "Avec sauce blanche et ail. Inclut du pain à l'ail 🍤" },
-            { n: "Pâtes à l'Ail au Poulpe", p: 8000, d: "Poulpe frais à l'ail. Inclut du pain à l'ail 🐙" },
-            { n: "Pâtes à l'Ail aux Crevettes", p: 8000, d: "Crevettes à l'ail. Inclut du pain à l'ail 🍤" },
-            { n: 'Pâtes Crevettes et Poulpe', p: 9000, d: "Mélange de fruits de mer à l'ail. Inclut du pain à l'ail 🐙🍤" }
+            { n: 'Pâtes Sauce Tomate', p: 6500, d: 'Végétarienne, aux champignons, basilic et parmesan. Pain à l\'ail inclus. 🌿', tip: 'tomato' },
+            { n: 'Pâtes Sauce Blanche', p: 7500, d: 'Style Alfredo, aux champignons et poulet ou jambon. Pain à l\'ail inclus. 🍗', tip: 'white' },
+            { n: 'Pâtes aux Crevettes', p: 8500, d: 'Sauce blanche crémeuse et ail. Pain à l\'ail inclus. 🍤' },
+            { n: 'Pâtes au Poulpe à l\'Ail', p: 13500, d: 'Pain à l\'ail inclus. 🐙' },
+            { n: 'Pâtes aux Crevettes à l\'Ail', p: 8000, d: 'Pain à l\'ail inclus. 🍤' },
+            { n: 'Pâtes Crevettes et Poulpe à l\'Ail', p: 15000, d: 'Pain à l\'ail inclus. 🐙🍤' },
+            { n: 'Pâtes aux Fruits de Mer', p: 10000, d: 'Pain à l\'ail inclus. 🦐' }
+          ]
+        },
+        {
+          cat: 'Fruits de Mer', ico: '🐟',
+          items: [
+            { n: 'Ceviche de Poisson (Poisson-Perroquet)', p: 7500, d: 'Préparé à la minute. 🍋', modal: 'ceviche' },
+            { n: 'Ceviche de Crevettes', p: 8500, d: 'Crevettes fraîches. 🍤', modal: 'ceviche' },
+            { n: 'Ceviche Mixte', p: 8500, d: 'Poisson et crevettes. 🐟🍤', modal: 'ceviche' },
+            { n: 'Ceviche de Poulpe', p: 13500, d: 'Poulpe tendre. 🐙', modal: 'ceviche' },
+            { n: 'Ceviche Premium', p: 13500, d: 'Poisson-perroquet, crevettes et poulpe. 🏆', modal: 'ceviche' },
+            { n: 'Soupe de Fruits de Mer', p: 8000, d: 'Bouillon ou crémeuse, riz inclus. 🥣', modal: 'sopa' },
+            { n: 'Crevettes à l\'Ail', p: 8500, d: 'Comprend 2 accompagnements au choix. 🍤', modal: 'acompañamientos' },
+            { n: '⭐ Poisson Entier (Vivaneau Rouge Frit)', p: 10500, d: 'Frit. Le plat vedette de la maison ! 🐟' },
+            { n: 'Tacos au Poulpe', p: 13500, d: 'Comprend 2 accompagnements au choix. 🐙', modal: 'acompañamientos' },
+            { n: 'Poulpe Grillé', p: 13500, d: '🐙🔥' },
+            { n: 'Poulpe à l\'Ail', p: 13500, d: '🐙' },
+            { n: 'Grosses Crevettes Panées', p: 9000, d: '🍤' },
+            { n: 'Quesadilla aux Crevettes', p: 7500, d: '🧀🍤' },
+            { n: 'Assortiment de Fruits de Mer Frits', p: 16000, d: 'Poisson, anneaux de calmar, poulpe et crevettes panées. 🦑🍤' }
           ]
         },
         {
           cat: 'Riz', ico: '🍚',
           items: [
-            { n: 'Riz aux Crevettes', p: 8000, d: 'Classique aux crevettes fraîches 🍤', tip: 'rice' },
-            { n: 'Riz au Poulet', p: 6500, d: 'Recette traditionnelle costaricienne 🥥', tip: 'rice' },
-            { n: 'Riz Cantonais', p: 6500, d: 'Style asiatique avec viandes 🍚', tip: 'rice' },
-            { n: 'Riz Mixte aux Fruits de Mer', p: 9000, d: 'Poulpe, calmar et crevette 🥣', tip: 'rice' }
-          ]
-        },
-        {
-          cat: 'Fruits de mer', ico: '🐟',
-          items: [
-            { n: 'Ceviche de Poisson (Poisson-perroquet)', p: 8000, d: 'Préparé sur place à la minute. 🍋', modal: 'ceviche' },
-            { n: 'Ceviche de Crevettes', p: 8000, d: 'Crevettes fraîches. 🍤', modal: 'ceviche' },
-            { n: 'Ceviche Mixte', p: 8500, d: 'Poisson et crevette. 🐟🍤', modal: 'ceviche' },
-            { n: 'Ceviche de Poulpe', p: 9000, d: 'Poulpe tendre. 🐙', modal: 'ceviche' },
-            { n: 'Ceviche Premium', p: 10000, d: 'Poisson-perroquet, Crevette et Poulpe. 🏆', modal: 'ceviche' },
-            { n: 'Soupe de Fruits de Mer', p: 8000, d: 'Inclut du riz. 🥣', modal: 'sopa' },
-            { n: "Crevettes à l'Ail", p: 9000, d: '🍤', modal: 'acompañamientos' },
-            { n: 'Poisson Entier (Vivaneau Rouge)', p: 10000, d: 'Frit. 🐟', modal: 'acompañamientos' },
-            { n: 'Tacos au Poulpe', p: 8000, d: '🐙', modal: 'acompañamientos' },
-            { n: "Poulpe (Grillé ou à l'Ail)", p: 9000, d: '🐙', modal: 'acompañamientos' },
-            { n: 'Crevettes Panées', p: 8000, d: '🍤', modal: 'acompañamientos' },
-            { n: 'Quesadilla aux Crevettes', p: 7500, d: '🧀🍤' }
+            { n: 'Riz aux Crevettes', p: 8500, d: '🍤', tip: 'rice' },
+            { n: 'Riz au Calmar', p: 8000, d: '🦑', tip: 'rice' },
+            { n: 'Riz au Poulpe', p: 13500, d: '🐙', tip: 'rice' },
+            { n: 'Riz au Poulet', p: 6500, d: 'Recette traditionnelle costaricienne. 🍗', tip: 'rice' },
+            { n: 'Riz Cantonais', p: 6500, d: '🍚', tip: 'rice' },
+            { n: 'Riz aux Fruits de Mer', p: 9000, d: '🦐🦑', tip: 'rice' }
           ]
         },
         {
           cat: 'Snacks', ico: '🍟',
           items: [
-            { n: 'Portion de Frites', p: 3000, d: 'Classiques et croustillantes. 🍟' },
-            { n: 'Bâtonnets de Poisson ou Poulet', p: 6500, d: 'Inclut 2 accompagnements au choix. 🐟🍗', modal: 'acompañamientos' },
-            { n: 'Víquez Fries', p: 6500, d: 'Frites avec bœuf ou poulet effiloché, pico de gallo et fromage. 🧀' },
-            { n: 'Nachos', p: 6500, d: 'Avec haricots frits, fromage fondu et pico de gallo. 🧀' },
-            { n: 'Quesadilla', p: 6500, d: 'Tortilla de blé avec fromage fondu. 🧀' },
-            { n: 'Pinchos - Brochettes', p: 9000, d: 'Brochettes de viande et légumes grillés. 🥩🍢' },
-            { n: 'Taco Tico', p: 6000, d: 'Frit, farci de bœuf. Style traditionnel. 🇨🇷' },
-            { n: 'Tacos Mexicains', p: 8000, d: '3 tacos souples avec bœuf, oignon et coriandre. 🇲🇽' },
-            { n: 'Tacos au Poisson ou Crevette', p: 9000, d: '2 tacos avec accompagnement et sauce spéciale. 🐟' },
-            { n: '2 Chalupas', p: 7000, d: 'Tortilla frite avec haricots, bœuf, chou et sauces. 🌮' },
-            { n: 'Burger avec Frites (Cheeseburger)', p: 6000, d: 'Bœuf, fromage et frites. 🍔' },
-            { n: 'Burger Classique', p: 6000, d: 'Simple, au goût traditionnel. 🍔' },
-            { n: 'Burger au Poulet', p: 6000, d: 'Avec filet de poulet pané ou grillé. 🍗' },
-            { n: 'Quesadilla au Bœuf', p: 7500, d: 'Tortilla de blé avec steak grillé et fromage. 🥩' }
+            { n: 'Frites', p: 3500, d: '🍟' },
+            { n: 'Bâtonnets de Poisson ou Poulet', p: 6500, d: 'Comprend 2 accompagnements au choix. 🐟🍗', modal: 'acompañamientos' },
+            { n: 'Víquez Fries', p: 6500, d: 'Frites avec bœuf effiloché ou poulet, pico de gallo et fromage. 🧀' },
+            { n: 'Nachos', p: 6500, d: '🧀' },
+            { n: 'Quesadilla', p: 6500, d: '🧀' },
+            { n: 'Brochettes', p: 8500, d: '🍢' },
+            { n: 'Taco Tico', p: 6000, d: 'Rouleau de maïs frit costaricien farci au bœuf. 🇨🇷' },
+            { n: 'Tacos Mexicains', p: 7500, d: '🇲🇽' },
+            { n: 'Tacos au Poisson ou aux Crevettes', p: 8500, d: '🐟🍤' },
+            { n: '2 Chalupas', p: 7000, d: '🌮' },
+            { n: 'Cheeseburger avec Frites', p: 6500, d: '🍔' },
+            { n: 'Burger au Filet de Poulet', p: 6500, d: '🍗' },
+            { n: 'Double Burger Black Angus', p: 11000, d: 'Bœuf de la Finca Las Nubes, San Carlos. 🍔' },
+            { n: 'Burger aux Rondelles d\'Oignon et Œuf au Plat', p: 10000, d: '🍔🍳' },
+            { n: 'Quesadilla au Bœuf', p: 7500, d: '🥩' },
+            { n: 'Sandwich Poulet ou Bœuf Effiloché', p: 6000, d: '🥪', tip: 'sandwich' },
+            { n: 'Sandwich au Filet de Poulet', p: 7500, d: '🥪', tip: 'sandwich' },
+            { n: 'Sandwich au Bœuf', p: 7000, d: '🥪', tip: 'sandwich' },
+            { n: 'Anneaux de Calmar Frits', p: 8000, d: '🦑' },
+            { n: 'Guacamole et Chips', p: 6500, d: '🥑' }
           ]
         },
         {
           cat: 'Spécialités', ico: '🥩',
           items: [
-            { n: 'Cordon Bleu', p: 8000, d: 'Poulet pané farci au jambon et fromage. Inclut 2 accompagnements. 🍗', modal: 'acompañamientos' },
-            { n: 'Filet de Poulet / Poisson', p: 8500, d: "Grillé ou à l'ail. Inclut 2 accompagnements. 🐟🍗", modal: 'acompañamientos' },
-            { n: 'Bœuf ou Poulet Grillé', p: 8000, d: 'Coupe premium au feu de bois. Inclut 2 accompagnements. 🥩🔥', modal: 'acompañamientos' },
-            { n: 'Steak Maison', p: 8000, d: 'Recette traditionnelle de la maison. Inclut 2 accompagnements. 🥩', modal: 'acompañamientos' },
-            { n: 'Milanaise de Poulet ou Bœuf', p: 8000, d: 'Panure croustillante. Inclut 2 accompagnements. 🥩🍗', modal: 'acompañamientos' },
-            { n: 'Carnitas', p: 8000, d: 'Fajitas de bœuf sautées à la grillade. Inclut 2 accompagnements. 🥩', modal: 'acompañamientos' },
-            { n: 'Chifrijo', p: 8000, d: 'Couches de riz, haricots tendres, couenne de porc et pico de gallo. (Demander la disponibilité) 🥣' }
+            { n: 'Cordon Bleu', p: 8000, d: 'Comprend 2 accompagnements au choix. 🍗', modal: 'acompañamientos' },
+            { n: 'Filet de Poulet / Poisson Local', p: 8000, d: 'À l\'ail ou pané. Comprend 2 accompagnements. 🐟🍗', modal: 'acompañamientos' },
+            { n: 'Bœuf ou Poulet Grillé (Faux-Filet)', p: 8000, d: 'Comprend 2 accompagnements. 🥩🔥', modal: 'acompañamientos' },
+            { n: 'Steak Maison (Faux-Filet)', p: 8000, d: 'Comprend 2 accompagnements. 🥩', modal: 'acompañamientos' },
+            { n: 'Milanaise de Poulet ou Bœuf (Faux-Filet)', p: 8000, d: 'Comprend 2 accompagnements. 🥩🍗', modal: 'acompañamientos' },
+            { n: 'Carnitas de Porc ou de Poulet', p: 8000, d: 'Comprend 2 accompagnements. 🥩', modal: 'acompañamientos' },
+            { n: 'Chifrijo', p: 8000, d: '(Demandez la disponibilité) 🥣' }
+          ]
+        },
+        {
+          cat: 'Végétarien', ico: '🥗',
+          items: [
+            { n: 'Pâtes Alfredo aux Champignons', p: 7500, d: '🍄', tip: 'white' },
+            { n: 'Pâtes Pomodoro', p: 6500, d: '🍅', tip: 'tomato' },
+            { n: 'Riz Végétarien', p: 6500, d: '🥦', tip: 'rice' },
+            { n: 'Nachos Jalapeños aux Champignons et Haricots', p: 7500, d: '🌶️' },
+            { n: 'Salade Verte aux Olives', p: 7500, d: '🥗' },
+            { n: 'Salade de Fruits', p: 7500, d: '🍍' }
           ]
         },
         {
           cat: 'Boissons', ico: '🍹',
           items: [
-            { tipo: 'header', n: 'BOISSONS ET CAFÉ ☕' },
-            { n: "Bouteille d'Eau 700ml", p: 2000, d: 'Eau purifiée.' },
-            { n: 'Jus Frais du Jour', p: 2000, d: 'Jus naturel préparé à la commande.' },
-            { n: 'Sodas - Boissons Gazeuses', p: 2000, d: 'Variété de saveurs.', modal: 'sabor', flavors: ['Fanta Orange', 'Fanta Raisin', 'Ginger Ale', 'Fanta Kolita', 'Coca-Cola', 'Coca-Cola Zero', 'Sprite', 'Monster', 'Tropical Pêche', 'Tropical Blanc', 'Pepsi', 'Pepsi Zero', 'Root Beer', 'Gatorade'] },
-            { n: 'Smoothie Mixte', p: 4000, d: 'Smoothies aux fruits naturels.', modal: 'sabor', flavors: ['Mangue', 'Fraise', 'Ananas', 'Mixte'], bases: ['Eau', 'Lait'], baseLabel: 'Choisissez la base (obligatoire) :' },
-            { n: 'Café Britt Spécial', p: 3500, d: 'Cappuccino, Espresso, Latte ou Café Glacé.', modal: 'sabor', flavors: ['Cappuccino', 'Espresso', 'Latte', 'Café Glacé'] },
+            { tipo: 'header', n: 'BOISSONS 💧' },
+            { n: 'Acqua Panna ou San Pellegrino', p: 4000, d: 'Eau.', modal: 'sabor', flavors: ['Acqua Panna', 'San Pellegrino'] },
+            { n: 'Bouteille d\'Eau', p: 1500, d: '💧' },
+            { n: 'Jus Naturel', p: 1500, d: 'Jus naturel préparé à la minute.' },
+            { n: 'Sodas', p: 2000, d: 'Variété de saveurs.', modal: 'sabor', flavors: ['Fanta Naranja', 'Fanta Uva', 'Ginger Ale', 'Fanta Kolita', 'Coca-Cola', 'Coca-Cola Zero', 'Sprite', 'Monster', 'Tropical Melocotón', 'Tropical Blanco', 'Pepsi', 'Pepsi Zero', 'Root Beer', 'Gatorade'] },
+            { tipo: 'header', n: 'BOISSONS CHAUDES ☕' },
+            { n: 'Café Britt', p: 2500, d: 'Classique, cappuccino, espresso, latte ou ristretto.', modal: 'sabor', flavors: ['Classique', 'Cappuccino', 'Espresso', 'Latte', 'Ristretto'] },
+            { n: 'Chocolat Chaud', p: 3500, d: '☕' },
+            { tipo: 'header', n: 'BOISSONS FROIDES 🧊' },
+            { n: 'Café Glacé Vanille ou Chocolat', p: 4000, d: '🧋', modal: 'sabor', flavors: ['Vanille', 'Chocolat'] },
+            { n: 'Chocolat Glacé', p: 3500, d: '🍫' },
+            { n: 'Café Glacé', p: 3500, d: '🧊' },
+            { n: 'Chocobanano', p: 4000, d: '🍌🍫' },
+            { tipo: 'header', n: 'SMOOTHIES 🥤' },
+            { n: 'Smoothie', p: 3000, d: 'Choisissez votre fruit.', modal: 'sabor', flavors: ['Mangue', 'Fraise', 'Corossol', 'Mûre', 'Ananas', 'Limonade à la menthe', 'Pastèque', 'Papaye'], bases: ['Eau', 'Lait'], baseLabel: 'Choisissez la base (obligatoire) :' },
+            { n: 'Smoothie Mixte', p: 4000, d: 'Mélange de fruits.', modal: 'sabor', flavors: ['Mangue', 'Fraise', 'Corossol', 'Mûre', 'Ananas', 'Limonade à la menthe', 'Pastèque', 'Papaye'], bases: ['Eau', 'Lait'], baseLabel: 'Choisissez la base (obligatoire) :' },
+            { tipo: 'header', n: 'COCKTAILS 🍸' },
+            { n: 'Cocktail', p: 5000, d: 'Happy hour de 16 h à 18 h.', modal: 'sabor', flavors: ['Piña Colada', 'Mojito', 'Margarita', 'Margarita Épicée', 'Margarita à la Fraise', 'Aperol Spritz'] },
             { tipo: 'header', n: 'BIÈRES 🍺' },
-            { n: 'Bière Nationale', p: 2000, d: 'Imperial (Light, Ultra, Silver) ou Pilsen.', modal: 'sabor', flavors: ['Imperial', 'Imperial Light', 'Imperial Ultra', 'Imperial Silver', 'Pilsen'] },
-            { n: 'Bière Premium / Artisanale', p: 3500, d: 'Bavaria, Heineken, Corona ou Artisanale (IPA/Lager).', modal: 'sabor', flavors: ['Bavaria', 'Heineken', 'Corona', 'Artisanale IPA', 'Artisanale Lager'] },
-            { tipo: 'header', n: 'VINS ET SPIRITUEUX 🍷' },
-            { n: 'Verre de Vin Sélectionné', p: 4000, d: 'Merlot, Cabernet, Sauvignon Blanc, Chardonnay.', modal: 'sabor', flavors: ['Merlot', 'Cabernet', 'Sauvignon Blanc', 'Chardonnay'] },
-            { n: 'Sangria', p: 5000, d: 'Recette maison.' },
-            { n: 'Cocktails', p: 5500, d: 'Margarita Épicée, Margarita Traditionnelle ou Vodka et Canneberge.', modal: 'sabor', flavors: ['Margarita Épicée', 'Margarita Traditionnelle', 'Vodka et Canneberge'] },
-            { n: 'Seltzer', p: 3500, d: 'Adán y Eva.', modal: 'sabor', flavors: ['Adán y Eva'] },
-            { n: 'Whisky Old Parr', p: 4000, d: 'Servi sec ou avec glaçons.' },
-            { n: 'Cacique Bouteille Régulière', p: 10000, d: 'Guaro national — bouteille.' },
-            { n: 'Cacique Chiliguarro', p: 15000, d: 'Guaro national avec recette chiliguarro.' }
+            { n: 'Bière Costaricienne', p: 2000, d: 'Imperial (Light, Ultra, Silver) ou Pilsen.', modal: 'sabor', flavors: ['Imperial', 'Imperial Light', 'Imperial Ultra', 'Imperial Silver', 'Pilsen'] },
+            { n: 'Bière Bavaria', p: 3000, d: 'Master, Gold ou Light.', modal: 'sabor', flavors: ['Bavaria Master', 'Bavaria Gold', 'Bavaria Light'] },
+            { n: 'Bière Internationale', p: 3000, d: '🌍', modal: 'sabor', flavors: ['Heineken', 'Corona', 'Modelo', 'Modelo Negra', 'Sol', 'Heineken 0.0'] },
+            { n: 'Bière Artisanale du Costa Rica', p: 3500, d: 'IPA ou Lager.', modal: 'sabor', flavors: ['IPA', 'Lager'] },
+            { tipo: 'header', n: 'SPIRITUEUX 🥃' },
+            { n: 'Whisky Old Parr', p: 4000, d: 'Scotch.' },
+            { n: 'Rhum Flor de Caña', p: 3500, d: '🥃' },
+            { n: 'Tequila', p: 3500, d: '🥃' },
+            { n: 'Cacique', p: 2500, d: 'Eau-de-vie de canne costaricienne.' },
+            { n: 'Vodka Tito\'s', p: 3500, d: '🥃' },
+            { n: 'Smirnoff', p: 3500, d: '🥃' },
+            { n: 'Seltzer Adán & Eva', p: 3500, d: '🫧' },
+            { tipo: 'header', n: 'NOS VINS 🍷' },
+            { n: 'Verre de Vin', p: 4000, d: '🍷', modal: 'sabor', flavors: ['Cabernet Sauvignon', 'Merlot', 'Sauvignon Blanc', 'Chardonnay', 'Pinot Grigio', 'Rosé'] },
+            { n: 'Sangria', p: 5000, d: '🍷🍊' },
+            { n: 'Bouteille de Vin', p: 20000, d: '🍾', modal: 'sabor', flavors: ['Cabernet Sauvignon', 'Merlot', 'Sauvignon Blanc', 'Chardonnay', 'Pinot Grigio', 'Rosé'] }
           ]
         }
       ],
@@ -1432,16 +1438,16 @@ const translations = {
       chooseSide: 'Choisissez votre accompagnement :',
       cevicheSides: ['Chips de Maïs', 'Patacones avec Pico de Gallo'],
       chooseSoupBase: 'Choisissez la base de votre soupe :',
-      soupBases: ['Base à l\'Eau', 'Base à la Crème'],
+      soupBases: ['Bouillon', 'Crémeuse'],
       chooseSides2: 'Sélectionnez exactement 2 accompagnements :',
-      sideOptions: ['Riz', 'Haricots', 'Purée', 'Frites', 'Salade', 'Patacones', 'Légumes'],
+      sideOptions: ['Riz et Haricots', 'Purée', 'Frites', 'Salade', 'Patacones (Banane Plantain Frite)', 'Légumes Vapeur', 'Pain à l\'Ail', 'Tortilla Faite Main'],
       chooseProteinLabel: 'Choisissez votre protéine (obligatoire) :',
       proteinOptions: ['Porc', 'Poulet', 'Bœuf', 'Poisson'],
       chooseSides4Label: 'Choisissez vos accompagnements (jusqu\'à 4) :',
       chooseSidesBreakfastLabel: 'Choisissez vos accompagnements (obligatoire) :',
       chooseEggStyleLabel: 'Comment voulez-vous les œufs ? (obligatoire)',
       eggStyles: ['Frits', 'Brouillés'],
-      buffetSideOptions: ['Riz', 'Haricots', 'Tortillas Grillées', 'Purée / Yuca / Légumes'],
+      buffetSideOptions: ['Riz', 'Haricots', 'Chips de Maïs', 'Accompagnement du Jour'],
       addExtrasLabel: 'Ajouter des Extras (Optionnel)',
       extrasPriceLabel: '— ₡2 500 / 5,00 $ chacun :',
       chefTipButton: 'Astuce du Chef',
@@ -1669,138 +1675,140 @@ const translations = {
       extras: ['Reis', 'Bohnen', 'Salat', 'Pico de Gallo', 'Mais-Tortilla-Chips', 'Weiche Weizentortilla', 'Patacones (Frittierte Kochbanane)', 'Süße Kochbanane', 'Pürierte Bohnen', 'Guacamole', 'Pommes Frites', 'Nacho-Sauce', 'Flasche Hot Sauce'],
       categories: [
         {
-          cat: 'Frühstück', ico: '☀️',
-          items: [
-            { n: 'Sandwich (Rind/Hähnchen/Schinken)', p: 6000, d: 'Mit Käse und Protein nach Wahl 🥪', tip: 'sandwich' },
-            {
-              n: 'Typisches Frühstück',
-              p: 6000,
-              d: 'Inklusive Kaffee und frischer Saft. Wähle deine Beilagen:',
-              modal: 'acompanamiento',
-              flavors: [
-                'Gallo Pinto',
-                'Eier',
-                'Baguette-Toast',
-                'Pancake',
-                'Süße Kochbanane',
-                'Sauerrahm',
-                'Frischkäse',
-                'Wurst'
-              ]
-            },
-            { n: 'Omelett', p: 6000, d: 'Frische Zutaten 🍳', tip: 'omelette' }
-          ]
-        },
-        {
           cat: 'Buffets', ico: '🍽️',
           items: [
-            { n: 'Mittag-/Abendbuffet', p: 6000, d: 'Protein + 4 Beilagen + Frischer Saft 🥩', modal: 'buffet' },
-            {
-              n: 'Frühstücksbuffet',
-              p: 6000,
-              d: 'Volle Auswahl + Frisches Getränk oder Kaffee. Wähle deine Beilagen:',
-              modal: 'acompanamiento',
-              flavors: [
-                'Gallo Pinto',
-                'Eier',
-                'Baguette-Toast',
-                'Pancake',
-                'Süße Kochbanane',
-                'Sauerrahm',
-                'Frischkäse',
-                'Wurst'
-              ]
-            }
+            { n: 'Frühstücksbuffet', p: 6000, d: 'Alle Buffet-Optionen + ein Getränk: Kaffee oder Naturfruchtsaft. Kein Nachschlag. Beilagen wählen:', modal: 'acompanamiento', flavors: ['Gallo Pinto', 'Eier', 'Baguette-Toast', 'Pancake', 'Süße Kochbanane', 'Sauerrahm', 'Frischkäse', 'Wurst'] },
+            { n: 'Mittag- / Abendbuffet (Komplettteller)', p: 6000, d: '1 Protein (Rind, Fisch, Hähnchen oder Schwein) + 4 Beilagen + Salat vom Salatbuffet + Naturfruchtsaft. Kein Nachschlag. 🥩', modal: 'buffet' }
           ]
         },
         {
           cat: 'Pasta', ico: '🍝',
           items: [
-            { n: 'Pasta mit Tomatensauce', p: 6500, d: 'Vegetarisch: Mit Pilzen, Basilikum und Parmesan. Inklusive Knoblauchbrot 🌿', tip: 'tomato' },
-            { n: 'Pasta mit weißer Sauce', p: 8000, d: 'Alfredo-Stil: Mit Pilzen und Hähnchen oder Schinken. Inklusive Knoblauchbrot 🍗', tip: 'white' },
-            { n: 'Garnelen-Pasta', p: 8000, d: 'Mit weißer Sauce und Knoblauch. Inklusive Knoblauchbrot 🍤' },
-            { n: 'Knoblauch-Oktopus-Pasta', p: 8000, d: 'Frischer Oktopus in Knoblauchsauce. Inklusive Knoblauchbrot 🐙' },
-            { n: 'Knoblauch-Garnelen-Pasta', p: 8000, d: 'Knoblauch-Garnelen. Inklusive Knoblauchbrot 🍤' },
-            { n: 'Garnelen-Oktopus-Pasta', p: 9000, d: 'Knoblauch-Meeresfrüchte-Mix. Inklusive Knoblauchbrot 🐙🍤' }
-          ]
-        },
-        {
-          cat: 'Reis', ico: '🍚',
-          items: [
-            { n: 'Garnelenreis', p: 8000, d: 'Klassiker mit frischen Garnelen 🍤', tip: 'rice' },
-            { n: 'Hähnchenreis', p: 6500, d: 'Traditionelles costa-ricanisches Rezept 🥥', tip: 'rice' },
-            { n: 'Kantonesischer Reis', p: 6500, d: 'Asiatischer Stil mit Fleisch 🍚', tip: 'rice' },
-            { n: 'Gemischter Meeresfrüchtereis', p: 9000, d: 'Oktopus, Tintenfisch und Garnelen 🥣', tip: 'rice' }
+            { n: 'Pasta mit Tomatensauce', p: 6500, d: 'Vegetarisch, mit Pilzen, Basilikum und Parmesan. Inklusive Knoblauchbrot. 🌿', tip: 'tomato' },
+            { n: 'Pasta mit weißer Sauce', p: 7500, d: 'Alfredo-Art, mit Pilzen und Hähnchen oder Schinken. Inklusive Knoblauchbrot. 🍗', tip: 'white' },
+            { n: 'Pasta mit Garnelen', p: 8500, d: 'Mit cremiger weißer Sauce und Knoblauch. Inklusive Knoblauchbrot. 🍤' },
+            { n: 'Pasta mit Oktopus in Knoblauch', p: 13500, d: 'Inklusive Knoblauchbrot. 🐙' },
+            { n: 'Pasta mit Garnelen in Knoblauch', p: 8000, d: 'Inklusive Knoblauchbrot. 🍤' },
+            { n: 'Pasta mit Garnelen & Oktopus in Knoblauch', p: 15000, d: 'Inklusive Knoblauchbrot. 🐙🍤' },
+            { n: 'Meeresfrüchte-Pasta', p: 10000, d: 'Inklusive Knoblauchbrot. 🦐' }
           ]
         },
         {
           cat: 'Meeresfrüchte', ico: '🐟',
           items: [
-            { n: 'Fisch-Ceviche (Papageifisch)', p: 8000, d: 'Frisch vor Ort zubereitet. 🍋', modal: 'ceviche' },
-            { n: 'Garnelen-Ceviche', p: 8000, d: 'Frische Garnelen. 🍤', modal: 'ceviche' },
+            { n: 'Fisch-Ceviche (Papageifisch)', p: 7500, d: 'Frisch zubereitet. 🍋', modal: 'ceviche' },
+            { n: 'Garnelen-Ceviche', p: 8500, d: 'Frische Garnelen. 🍤', modal: 'ceviche' },
             { n: 'Gemischtes Ceviche', p: 8500, d: 'Fisch und Garnelen. 🐟🍤', modal: 'ceviche' },
-            { n: 'Oktopus-Ceviche', p: 9000, d: 'Zarter Oktopus. 🐙', modal: 'ceviche' },
-            { n: 'Premium-Ceviche', p: 10000, d: 'Papageifisch, Garnelen und Oktopus. 🏆', modal: 'ceviche' },
-            { n: 'Meeresfrüchtesuppe', p: 8000, d: 'Inklusive Reis. 🥣', modal: 'sopa' },
-            { n: 'Knoblauch-Garnelen', p: 9000, d: '🍤', modal: 'acompañamientos' },
-            { n: 'Ganzer Fisch (Roter Schnapper)', p: 10000, d: 'Frittiert. 🐟', modal: 'acompañamientos' },
-            { n: 'Oktopus-Tacos', p: 8000, d: '🐙', modal: 'acompañamientos' },
-            { n: 'Oktopus (Gegrillt oder mit Knoblauch)', p: 9000, d: '🐙', modal: 'acompañamientos' },
-            { n: 'Panierte Garnelen', p: 8000, d: '🍤', modal: 'acompañamientos' },
-            { n: 'Garnelen-Quesadilla', p: 7500, d: '🧀🍤' }
+            { n: 'Oktopus-Ceviche', p: 13500, d: 'Zarter Oktopus. 🐙', modal: 'ceviche' },
+            { n: 'Premium-Ceviche', p: 13500, d: 'Papageifisch, Garnelen und Oktopus. 🏆', modal: 'ceviche' },
+            { n: 'Meeresfrüchtesuppe', p: 8000, d: 'Als Brühe oder cremig, mit Reis. 🥣', modal: 'sopa' },
+            { n: 'Knoblauch-Garnelen', p: 8500, d: 'Inklusive 2 Beilagen nach Wahl. 🍤', modal: 'acompañamientos' },
+            { n: '⭐ Ganzer Fisch (Frittierter Roter Schnapper)', p: 10500, d: 'Frittiert. Unser Bestseller! 🐟' },
+            { n: 'Oktopus-Tacos', p: 13500, d: 'Inklusive 2 Beilagen nach Wahl. 🐙', modal: 'acompañamientos' },
+            { n: 'Gegrillter Oktopus', p: 13500, d: '🐙🔥' },
+            { n: 'Oktopus in Knoblauch', p: 13500, d: '🐙' },
+            { n: 'Große panierte Garnelen', p: 9000, d: '🍤' },
+            { n: 'Garnelen-Quesadilla', p: 7500, d: '🧀🍤' },
+            { n: 'Frittierte Meeresfrüchteplatte', p: 16000, d: 'Fisch, Calamari-Ringe, Oktopus und panierte Garnelen. 🦑🍤' }
+          ]
+        },
+        {
+          cat: 'Reis', ico: '🍚',
+          items: [
+            { n: 'Reis mit Garnelen', p: 8500, d: '🍤', tip: 'rice' },
+            { n: 'Reis mit Tintenfisch', p: 8000, d: '🦑', tip: 'rice' },
+            { n: 'Reis mit Oktopus', p: 13500, d: '🐙', tip: 'rice' },
+            { n: 'Reis mit Hähnchen', p: 6500, d: 'Traditionelles costa-ricanisches Rezept. 🍗', tip: 'rice' },
+            { n: 'Kantonesischer Reis', p: 6500, d: '🍚', tip: 'rice' },
+            { n: 'Reis mit Meeresfrüchten', p: 9000, d: '🦐🦑', tip: 'rice' }
           ]
         },
         {
           cat: 'Snacks', ico: '🍟',
           items: [
-            { n: 'Portion Pommes Frites', p: 3000, d: 'Klassisch und knusprig. 🍟' },
-            { n: 'Fisch- oder Hähnchen-Finger', p: 6500, d: 'Inklusive 2 Beilagen nach Wahl. 🐟🍗', modal: 'acompañamientos' },
-            { n: 'Víquez Fries', p: 6500, d: 'Pommes mit gezupftem Rind- oder Hähnchenfleisch, Pico de Gallo und Käse. 🧀' },
-            { n: 'Nachos', p: 6500, d: 'Mit pürierten Bohnen, geschmolzenem Käse und Pico de Gallo. 🧀' },
-            { n: 'Quesadilla', p: 6500, d: 'Weizentortilla mit geschmolzenem Käse. 🧀' },
-            { n: 'Pinchos - Spieße', p: 9000, d: 'Gegrillte Fleisch- und Gemüsespieße. 🥩🍢' },
-            { n: 'Taco Tico', p: 6000, d: 'Frittiert, gefüllt mit Rindfleisch. Traditioneller Stil. 🇨🇷' },
-            { n: 'Mexikanische Tacos', p: 8000, d: '3 weiche Tacos mit Rindfleisch, Zwiebel und Koriander. 🇲🇽' },
-            { n: 'Fisch- oder Garnelen-Tacos', p: 9000, d: '2 Tacos mit Beilage und besonderem Dressing. 🐟' },
-            { n: '2 Chalupas', p: 7000, d: 'Frittierte Tortilla mit Bohnen, Rindfleisch, Kohl und Saucen. 🌮' },
-            { n: 'Burger mit Pommes (Cheeseburger)', p: 6000, d: 'Rindfleisch, Käse und Pommes Frites. 🍔' },
-            { n: 'Normaler Burger', p: 6000, d: 'Einfach, mit traditionellem Geschmack. 🍔' },
-            { n: 'Hähnchen-Burger', p: 6000, d: 'Mit paniertem oder gegrilltem Hähnchenfilet. 🍗' },
-            { n: 'Beefsteak-Quesadilla', p: 7500, d: 'Weizentortilla mit gegrilltem Steak und Käse. 🥩' }
+            { n: 'Pommes Frites', p: 3500, d: '🍟' },
+            { n: 'Fisch- oder Hähnchen-Sticks', p: 6500, d: 'Inklusive 2 Beilagen nach Wahl. 🐟🍗', modal: 'acompañamientos' },
+            { n: 'Víquez Fries', p: 6500, d: 'Pommes Frites mit gezupftem Rindfleisch oder Hähnchen, Pico de Gallo und Käse. 🧀' },
+            { n: 'Nachos', p: 6500, d: '🧀' },
+            { n: 'Quesadilla', p: 6500, d: '🧀' },
+            { n: 'Spieße', p: 8500, d: '🍢' },
+            { n: 'Taco Tico', p: 6000, d: 'Frittierte costa-ricanische Maisrolle mit Rindfleisch. 🇨🇷' },
+            { n: 'Mexikanische Tacos', p: 7500, d: '🇲🇽' },
+            { n: 'Fisch- oder Garnelen-Tacos', p: 8500, d: '🐟🍤' },
+            { n: '2 Chalupas', p: 7000, d: '🌮' },
+            { n: 'Cheeseburger mit Pommes', p: 6500, d: '🍔' },
+            { n: 'Hähnchenfilet-Burger', p: 6500, d: '🍗' },
+            { n: 'Doppelter Black-Angus-Burger', p: 11000, d: 'Rindfleisch von der Finca Las Nubes, San Carlos. 🍔' },
+            { n: 'Burger mit Zwiebelringen und Spiegelei', p: 10000, d: '🍔🍳' },
+            { n: 'Beefsteak-Quesadilla', p: 7500, d: '🥩' },
+            { n: 'Sandwich mit Hähnchen oder gezupftem Rind', p: 6000, d: '🥪', tip: 'sandwich' },
+            { n: 'Hähnchenfilet-Sandwich', p: 7500, d: '🥪', tip: 'sandwich' },
+            { n: 'Beefsteak-Sandwich', p: 7000, d: '🥪', tip: 'sandwich' },
+            { n: 'Frittierte Calamari-Ringe', p: 8000, d: '🦑' },
+            { n: 'Guacamole mit Chips', p: 6500, d: '🥑' }
           ]
         },
         {
           cat: 'Spezialitäten', ico: '🥩',
           items: [
-            { n: 'Cordon Bleu', p: 8000, d: 'Paniertes Hähnchen gefüllt mit Schinken und Käse. Inklusive 2 Beilagen. 🍗', modal: 'acompañamientos' },
-            { n: 'Hähnchen-/Fischfilet', p: 8500, d: 'Gegrillt oder mit Knoblauch. Inklusive 2 Beilagen. 🐟🍗', modal: 'acompañamientos' },
-            { n: 'Gegrilltes Rind- oder Hähnchenfleisch', p: 8000, d: 'Premium-Cut vom Grill. Inklusive 2 Beilagen. 🥩🔥', modal: 'acompañamientos' },
-            { n: 'Haus-Steak', p: 8000, d: 'Traditionelles Hausrezept. Inklusive 2 Beilagen. 🥩', modal: 'acompañamientos' },
-            { n: 'Hähnchen- oder Rind-Milanese', p: 8000, d: 'Knusprig paniert. Inklusive 2 Beilagen. 🥩🍗', modal: 'acompañamientos' },
-            { n: 'Carnitas', p: 8000, d: 'Gegrillte, sautierte Rindfleisch-Fajitas. Inklusive 2 Beilagen. 🥩', modal: 'acompañamientos' },
-            { n: 'Chifrijo', p: 8000, d: 'Schichten aus Reis, zarten Bohnen, Schweineschwarten und Pico de Gallo. (Verfügbarkeit erfragen) 🥣' }
+            { n: 'Cordon Bleu', p: 8000, d: 'Inklusive 2 Beilagen nach Wahl. 🍗', modal: 'acompañamientos' },
+            { n: 'Hähnchen- / lokales Fischfilet', p: 8000, d: 'In Knoblauchsauce oder paniert. Inklusive 2 Beilagen. 🐟🍗', modal: 'acompañamientos' },
+            { n: 'Gegrilltes Rind oder Hähnchen (Rumpsteak)', p: 8000, d: 'Inklusive 2 Beilagen. 🥩🔥', modal: 'acompañamientos' },
+            { n: 'Haus-Steak (Rumpsteak)', p: 8000, d: 'Inklusive 2 Beilagen. 🥩', modal: 'acompañamientos' },
+            { n: 'Hähnchen- oder Rinder-Milanesa (Rumpsteak)', p: 8000, d: 'Inklusive 2 Beilagen. 🥩🍗', modal: 'acompañamientos' },
+            { n: 'Schweine- oder Hähnchen-Carnitas', p: 8000, d: 'Inklusive 2 Beilagen. 🥩', modal: 'acompañamientos' },
+            { n: 'Chifrijo', p: 8000, d: '(Verfügbarkeit bitte erfragen) 🥣' }
+          ]
+        },
+        {
+          cat: 'Vegetarisch', ico: '🥗',
+          items: [
+            { n: 'Pilz-Alfredo-Pasta', p: 7500, d: '🍄', tip: 'white' },
+            { n: 'Pasta Pomodoro', p: 6500, d: '🍅', tip: 'tomato' },
+            { n: 'Vegetarischer Reis', p: 6500, d: '🥦', tip: 'rice' },
+            { n: 'Jalapeño-Nachos mit Pilzen und Bohnen', p: 7500, d: '🌶️' },
+            { n: 'Grüner Salat mit Oliven', p: 7500, d: '🥗' },
+            { n: 'Obstsalat', p: 7500, d: '🍍' }
           ]
         },
         {
           cat: 'Getränke', ico: '🍹',
           items: [
-            { tipo: 'header', n: 'GETRÄNKE & KAFFEE ☕' },
-            { n: '700ml Wasserflasche', p: 2000, d: 'Gereinigtes Wasser.' },
-            { n: 'Frischer Saft des Tages', p: 2000, d: 'Frisch zubereiteter Naturfruchtsaft.' },
-            { n: 'Limonaden - Erfrischungsgetränke', p: 2000, d: 'Verschiedene Geschmacksrichtungen.', modal: 'sabor', flavors: ['Fanta Orange', 'Fanta Traube', 'Ginger Ale', 'Fanta Kolita', 'Coca-Cola', 'Coca-Cola Zero', 'Sprite', 'Monster', 'Tropical Pfirsich', 'Tropical Weiß', 'Pepsi', 'Pepsi Zero', 'Root Beer', 'Gatorade'] },
-            { n: 'Gemischter Smoothie', p: 4000, d: 'Natürliche Frucht-Smoothies.', modal: 'sabor', flavors: ['Mango', 'Erdbeere', 'Ananas', 'Gemischt'], bases: ['Wasser', 'Milch'], baseLabel: 'Wähle die Basis (erforderlich):' },
-            { n: 'Britt-Spezialkaffee', p: 3500, d: 'Cappuccino, Espresso, Latte oder Eiskaffee.', modal: 'sabor', flavors: ['Cappuccino', 'Espresso', 'Latte', 'Eiskaffee'] },
+            { tipo: 'header', n: 'GETRÄNKE 💧' },
+            { n: 'Acqua Panna oder San Pellegrino', p: 4000, d: 'Wasser.', modal: 'sabor', flavors: ['Acqua Panna', 'San Pellegrino'] },
+            { n: 'Flasche Wasser', p: 1500, d: '💧' },
+            { n: 'Naturfruchtsaft', p: 1500, d: 'Frisch zubereiteter Naturfruchtsaft.' },
+            { n: 'Softdrinks', p: 2000, d: 'Verschiedene Sorten.', modal: 'sabor', flavors: ['Fanta Naranja', 'Fanta Uva', 'Ginger Ale', 'Fanta Kolita', 'Coca-Cola', 'Coca-Cola Zero', 'Sprite', 'Monster', 'Tropical Melocotón', 'Tropical Blanco', 'Pepsi', 'Pepsi Zero', 'Root Beer', 'Gatorade'] },
+            { tipo: 'header', n: 'HEISSGETRÄNKE ☕' },
+            { n: 'Café Britt', p: 2500, d: 'Klassisch, Cappuccino, Espresso, Latte oder Ristretto.', modal: 'sabor', flavors: ['Klassisch', 'Cappuccino', 'Espresso', 'Latte', 'Ristretto'] },
+            { n: 'Heiße Schokolade', p: 3500, d: '☕' },
+            { tipo: 'header', n: 'KALTGETRÄNKE 🧊' },
+            { n: 'Eiskaffee Vanille oder Schokolade', p: 4000, d: '🧋', modal: 'sabor', flavors: ['Vanille', 'Schokolade'] },
+            { n: 'Eisschokolade', p: 3500, d: '🍫' },
+            { n: 'Eiskaffee', p: 3500, d: '🧊' },
+            { n: 'Chocobanano', p: 4000, d: '🍌🍫' },
+            { tipo: 'header', n: 'SMOOTHIES 🥤' },
+            { n: 'Smoothie', p: 3000, d: 'Wähle deine Frucht.', modal: 'sabor', flavors: ['Mango', 'Erdbeere', 'Guanábana', 'Brombeere', 'Ananas', 'Minz-Limonade', 'Wassermelone', 'Papaya'], bases: ['Wasser', 'Milch'], baseLabel: 'Basis wählen (Pflicht):' },
+            { n: 'Gemischter Smoothie', p: 4000, d: 'Fruchtmischung.', modal: 'sabor', flavors: ['Mango', 'Erdbeere', 'Guanábana', 'Brombeere', 'Ananas', 'Minz-Limonade', 'Wassermelone', 'Papaya'], bases: ['Wasser', 'Milch'], baseLabel: 'Basis wählen (Pflicht):' },
+            { tipo: 'header', n: 'COCKTAILS 🍸' },
+            { n: 'Cocktail', p: 5000, d: 'Happy Hour von 16 bis 18 Uhr.', modal: 'sabor', flavors: ['Piña Colada', 'Mojito', 'Margarita', 'Scharfe Margarita', 'Erdbeer-Margarita', 'Aperol Spritz'] },
             { tipo: 'header', n: 'BIERE 🍺' },
-            { n: 'Einheimisches Bier', p: 2000, d: 'Imperial (Light, Ultra, Silver) oder Pilsen.', modal: 'sabor', flavors: ['Imperial', 'Imperial Light', 'Imperial Ultra', 'Imperial Silver', 'Pilsen'] },
-            { n: 'Premium-/Craft-Bier', p: 3500, d: 'Bavaria, Heineken, Corona oder Craft (IPA/Lager).', modal: 'sabor', flavors: ['Bavaria', 'Heineken', 'Corona', 'Craft IPA', 'Craft Lager'] },
-            { tipo: 'header', n: 'WEINE & SPIRITUOSEN 🍷' },
-            { n: 'Ausgewähltes Glas Wein', p: 4000, d: 'Merlot, Cabernet, Sauvignon Blanc, Chardonnay.', modal: 'sabor', flavors: ['Merlot', 'Cabernet', 'Sauvignon Blanc', 'Chardonnay'] },
-            { n: 'Sangria', p: 5000, d: 'Hausrezept.' },
-            { n: 'Cocktails', p: 5500, d: 'Scharfe Margarita, Traditionelle Margarita oder Wodka mit Cranberry.', modal: 'sabor', flavors: ['Scharfe Margarita', 'Traditionelle Margarita', 'Wodka mit Cranberry'] },
-            { n: 'Seltzer', p: 3500, d: 'Adán y Eva.', modal: 'sabor', flavors: ['Adán y Eva'] },
-            { n: 'Old Parr Whisky', p: 4000, d: 'Pur oder auf Eis serviert.' },
-            { n: 'Cacique Reguläre Flasche', p: 10000, d: 'Einheimischer Guaro — Flasche.' },
-            { n: 'Cacique Chiliguarro', p: 15000, d: 'Einheimischer Guaro nach Chiliguarro-Rezept.' }
+            { n: 'Costa-ricanisches Bier', p: 2000, d: 'Imperial (Light, Ultra, Silver) oder Pilsen.', modal: 'sabor', flavors: ['Imperial', 'Imperial Light', 'Imperial Ultra', 'Imperial Silver', 'Pilsen'] },
+            { n: 'Bavaria Bier', p: 3000, d: 'Master, Gold oder Light.', modal: 'sabor', flavors: ['Bavaria Master', 'Bavaria Gold', 'Bavaria Light'] },
+            { n: 'Internationales Bier', p: 3000, d: '🌍', modal: 'sabor', flavors: ['Heineken', 'Corona', 'Modelo', 'Modelo Negra', 'Sol', 'Heineken 0.0'] },
+            { n: 'Costa-ricanisches Craft-Bier', p: 3500, d: 'IPA oder Lager.', modal: 'sabor', flavors: ['IPA', 'Lager'] },
+            { tipo: 'header', n: 'SPIRITUOSEN 🥃' },
+            { n: 'Old Parr Whisky', p: 4000, d: 'Scotch.' },
+            { n: 'Flor de Caña Rum', p: 3500, d: '🥃' },
+            { n: 'Tequila', p: 3500, d: '🥃' },
+            { n: 'Cacique', p: 2500, d: 'Costa-ricanischer Zuckerrohrschnaps.' },
+            { n: 'Tito\'s Wodka', p: 3500, d: '🥃' },
+            { n: 'Smirnoff', p: 3500, d: '🥃' },
+            { n: 'Adán & Eva Seltzer', p: 3500, d: '🫧' },
+            { tipo: 'header', n: 'UNSERE WEINE 🍷' },
+            { n: 'Glas Wein', p: 4000, d: '🍷', modal: 'sabor', flavors: ['Cabernet Sauvignon', 'Merlot', 'Sauvignon Blanc', 'Chardonnay', 'Pinot Grigio', 'Rosé'] },
+            { n: 'Sangria', p: 5000, d: '🍷🍊' },
+            { n: 'Flasche Wein', p: 20000, d: '🍾', modal: 'sabor', flavors: ['Cabernet Sauvignon', 'Merlot', 'Sauvignon Blanc', 'Chardonnay', 'Pinot Grigio', 'Rosé'] }
           ]
         }
       ],
@@ -1817,16 +1825,16 @@ const translations = {
       chooseSide: 'Wähle deine Beilage:',
       cevicheSides: ['Maischips', 'Patacones mit Pico de Gallo'],
       chooseSoupBase: 'Wähle die Basis deiner Suppe:',
-      soupBases: ['Wasserbasis', 'Sahnebasis'],
+      soupBases: ['Brühe', 'Cremig'],
       chooseSides2: 'Wähle genau 2 Beilagen aus:',
-      sideOptions: ['Reis', 'Bohnen', 'Kartoffelpüree', 'Pommes Frites', 'Salat', 'Patacones', 'Gemüse'],
+      sideOptions: ['Reis und Bohnen', 'Kartoffelpüree', 'Pommes Frites', 'Salat', 'Patacones (Frittierte Kochbanane)', 'Gedünstetes Gemüse', 'Knoblauchbrot', 'Handgemachte Tortilla'],
       chooseProteinLabel: 'Wähle dein Protein (erforderlich):',
       proteinOptions: ['Schwein', 'Hähnchen', 'Rind', 'Fisch'],
       chooseSides4Label: 'Wähle deine Beilagen (bis zu 4):',
       chooseSidesBreakfastLabel: 'Wähle deine Beilagen (erforderlich):',
       chooseEggStyleLabel: 'Wie möchtest du die Eier? (erforderlich)',
       eggStyles: ['Gebraten', 'Rührei'],
-      buffetSideOptions: ['Reis', 'Bohnen', 'Geröstete Tortillas', 'Kartoffelpüree / Yuca / Gemüse'],
+      buffetSideOptions: ['Reis', 'Bohnen', 'Maischips', 'Beilage des Tages'],
       addExtrasLabel: 'Extras Hinzufügen (Optional)',
       extrasPriceLabel: '— ₡2.500 / 5,00 $ pro Stück:',
       chefTipButton: 'Tipp des Chefs',
@@ -4207,7 +4215,7 @@ const HorizontalTabsMenu = ({ onAdd, t }: {
                 className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#F27F57] hover:text-white transition-all cursor-pointer bg-[#F27F57]/10 px-4 py-2.5 rounded-xl border border-[#F27F57]/20 self-start hover:bg-[#F27F57]/20"
               >
                 <ArrowLeft size={14} strokeWidth={2.5} />
-                Volver al Menú
+                {t.cart.backToMenu}
               </button>
 
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
