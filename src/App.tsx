@@ -7533,6 +7533,20 @@ export default function App() {
               onAdd={addToCart}
               t={t}
             />
+            {/* The printed menu is bilingual (es/en), so the link is only offered on those pages */}
+            {(lang === 'es' || lang === 'en') && (
+              <div className="mt-8 flex justify-center">
+                <a
+                  href="/menu/menu-coco-viquez.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#F27F57]/40 text-[#F27F57] text-xs font-black uppercase tracking-[0.2em] hover:bg-[#F27F57] hover:text-white transition-all duration-300"
+                >
+                  <span aria-hidden="true">📄</span>
+                  {lang === 'es' ? 'Ver menú en PDF' : 'View menu as PDF'}
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
